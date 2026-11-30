@@ -8,8 +8,7 @@
 .sitehdr a { color:#cfd3d8; text-decoration:none; font-size:14px; letter-spacing:.14em; }
 .sitehdr a:hover { color:#fff; }
 .sitehdr .logo { display:block; flex:none; }
-.sitehdr .logosvg { display:block; width:150px; height:auto; }   /* 小さいロゴは、下書き線を外す（トップの動くロゴは別）。残すのは、文字の下端の横線1本だけ */
-.sitehdr .logosvg .base { stroke-width:.6px; vector-effect:non-scaling-stroke; }   /* 縮小しても、細くなりすぎない */
+.sitehdr .logoimg { display:block; width:150px; height:auto; }
 .sitehdr nav { display:flex; gap:28px; }
 .sitehdr nav a { padding:6px 0; border-bottom:1px solid transparent; }
 .sitehdr nav a[aria-current="page"] { color:#fff; border-bottom-color:#fff; }
@@ -42,7 +41,7 @@ footer .sns a:hover { color:var(--accent); }
   /* ロゴの下にナビを1行で並べる（5項目が1行に収まらない幅では、横に送れる） */
   .sitehdr { min-height:0; }
   .sitehdr .wrap { display:block; height:auto; padding-top:12px; padding-bottom:0; }
-  .sitehdr .logosvg { width:112px; }
+  .sitehdr .logoimg { width:112px; }
   .sitehdr nav { gap:10px; justify-content:space-between; overflow-x:auto; scrollbar-width:none; margin-top:2px; }
   .sitehdr nav::-webkit-scrollbar { display:none; }
   .sitehdr nav a { flex:none; font-size:12px; letter-spacing:0; padding:10px 0 12px; }
