@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@200;300;400;500;700&display=swap" rel="stylesheet">
 <title>使うまでの準備｜ダウンロードから起動まで</title>
-<meta name="description" content="ダウンロードから起動までの準備を案内します。必要なものと、AIに渡す場合・手動の場合の手順を記載します。">
+<meta name="description" content="ダウンロードから起動までの準備を案内します。必要なものと、AIに任せる場合・手動で進める場合の手順を記載します。">
 <link rel="canonical" href="https://hiro11sbr.github.io/jw-auto-draw/setup.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jw-AUTO DRAW">
@@ -21,11 +21,6 @@
 <link rel="stylesheet" href="sub.css">
 <link rel="stylesheet" href="common.css">
 <style>
-/* このページ専用：最初に必ず読ませるための大きな注意書きと、全体の流れ */
-.pynote { margin-top:30px; border:3px solid #b3261e; padding:26px 28px; max-width:46em; }
-.pynote .cap { font-family:var(--mono); font-size:14px; font-weight:700; letter-spacing:.24em; color:#ff8a80; margin:0 0 12px; }
-.pynote .big { font-size:clamp(24px,3.8vw,36px); font-weight:800; line-height:1.5; color:#f2f2f2; margin:0; }
-.done { font-size:18px; font-weight:800; margin-top:44px; }
 .btn6 { position:relative; display:inline-flex; align-items:center; margin:12px 8px 0; padding:11px 84px; background:#fff; color:var(--ink); border:1px solid var(--ink); text-decoration:none; font-weight:700; letter-spacing:.14em; }
 .btn6 svg { position:absolute; inset:-7px; width:calc(100% + 14px); height:calc(100% + 14px); overflow:visible; pointer-events:none; }
 .btn6 .b { fill:none; stroke:rgba(21,24,27,.28); stroke-width:1; }
@@ -46,18 +41,14 @@
 
 <div class="top"><div class="wrap">
   <h1>使うまでの準備</h1>
-  <div class="pynote">
-    <p class="cap">最初に、必ずお読みください</p>
-    <p class="big">ダウンロードした Zipファイルは、AI に渡します</p>
-    
-  </div>
+  <p>ダウンロードした Zipファイルは、AIに読ませるとスムーズです。解凍から起動までの準備を、AIに任せられます。</p>
 </div></div>
 
 <main class="wrap">
 
   <section>
     <h2>必要なもの</h2>
-    <div class="rows warn">
+    <div class="rows">
       <div><em>PC環境</em><p>Windows OS のPCです。</p></div>
       <div><em>Python 3.13</em><p>無料のソフトウェアです。本プログラムの動作に必要です。</p></div>
       <div><em>Jw_cad</em><p>無料のソフトウェアです。出力される図面（.jww）を開くために必要です。</p></div>
@@ -67,14 +58,13 @@
   <section>
     <h2>手順</h2>
     <div class="rows steps">
-      <div><em class="n">STEP 1</em><div><p><b>ZipファイルをAIに渡す</b></p><p>ファイルの解凍から動作環境の準備まで、AIに代行させる前提です。AIを利用しない場合は、ステップ2以降を参照してください。</p></div></div>
+      <div><em class="n">STEP 1</em><div><p><b>Zipファイルを AIに読ませる</b></p><p>解凍から起動までの準備を、AIに任せられます。AIを使わない場合は、STEP 2から進めてください。</p></div></div>
       <div><em class="n">STEP 2</em><div><p><b>Zipファイルを解凍する</b></p><p>ダウンロードした「jw-auto-draw.zip」を解凍します。</p></div></div>
-      <div><em class="n">STEP 3</em><div><p><b>Python をインストールする</b></p><p><a class="ilink" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python の公式サイト</a>から「Download Python 3.13」をダウンロードします。ダウンロードしたファイルを開き、最初の画面で「Add python.exe to PATH」にチェックを入れてから、「Install Now」を押します。</p></div></div>
-      <div><em class="n">STEP 4</em><div><p><b>起動する</b></p><p>解凍したフォルダ内の「Jw-AUTO DRAW.bat」をダブルクリックします。しばらくすると、ブラウザが自動的に開きます。</p></div></div>
+      <div><em class="n">STEP 3</em><div><p><b>Python をインストールする</b></p><p><a class="ilink" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python の公式サイト</a>から、Python 3.13（3.13.x）のインストーラをダウンロードします。3.14 など、ほかの版では起動しません。ダウンロードしたファイルを開き、最初の画面で「Add python.exe to PATH」にチェックを入れてから、「Install Now」を押します。</p></div></div>
+      <div><em class="n">STEP 4</em><div><p><b>起動する</b></p><p>解凍したフォルダ内の「Jw-AUTO DRAW.bat」をダブルクリックします。しばらくすると、Jw-AUTO DRAW の画面が開きます。<small>初回だけ、動作に必要な部品を自動でインストールするため、数分かかります（インターネット接続が必要です）。</small></p></div></div>
+      <div><em class="n">STEP 5</em><div><p><b>準備は完了です</b></p><p>図面の作成手順は、使い方のページで説明しています。</p><p><a class="btn6" href="howto.html"><svg aria-hidden="true"><path class="b" pathLength="100"/><path class="r" pathLength="100"/></svg>使い方</a></p></div></div>
     </div>
   </section>
-
-    <div class="rows steps" style="margin-top:30px"><div><em class="n">STEP 5</em><div><p><b>準備は完了です</b></p><p>図面の作成手順は、使い方のページで説明しています。</p><p><a class="btn6" href="howto.html"><svg aria-hidden="true"><path class="b" pathLength="100"/><path class="r" pathLength="100"/></svg>使い方</a></p></div></div></div>
 
   <p class="backtop"><a href="index.html">← トップへ戻る</a></p>
 
