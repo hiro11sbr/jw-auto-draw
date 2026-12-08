@@ -62,7 +62,11 @@ main { position:relative; }
 .scatter i { position:absolute; width:min(44vw,600px); aspect-ratio:640/520; background:var(--src) var(--bx) var(--by)/var(--z) auto no-repeat; -webkit-mask:radial-gradient(closest-side,#000 55%,transparent 100%); mask:radial-gradient(closest-side,#000 55%,transparent 100%); opacity:.95; }
 
 /* ===== デモ動画と使い方（01〜04） ===== */
-.vidw { margin-top:calc(-170px - 28.125%); position:relative; z-index:2; }
+.vidw { position:relative; z-index:2; }
+/* コンセプト：FV の下、動画の前。短い行・広い字間・大きな余白 */
+.concept { padding:clamp(48px,5vw,96px) 0 clamp(120px,12vw,240px); }
+.concept p { font-size:clamp(17px,1.25vw,22px); font-weight:400; line-height:2.4; letter-spacing:.2em; color:var(--ink); }
+.concept p + p { margin-top:2.4em; }
 .vidrow { display:grid; grid-template-columns:1fr; background:transparent; }
 .vid { aspect-ratio:16/9; position:relative; overflow:hidden; background:#0b0d11; border:0; }
 /* タッチ端末：操作は隠しておき、動画を1回タップすると出る（YouTube と同じ）。数秒たつと消える */
@@ -166,7 +170,7 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
   .fv { padding:28px 16px; }
   .detail.zoom { overflow:hidden; }   /* 注記の文字が小さくならないよう、右側（出隅と注記）を拡大して見せる */
   .detail.zoom img, .detail.zoom .cal { transform:scale(1.55); transform-origin:80% 42%; }
-  .vidw { margin-top:calc(-120px - 28.125%); }
+  .concept p { font-size:15px; letter-spacing:.12em; line-height:2.2; }
   .sec h2 { font-size:clamp(22px,6.3vw,32px); text-wrap:balance; }
   .fb { padding-top:max(0px, calc(44vh - 76px - var(--lw) * .1483)); }   /* ロゴを、やや上へ（真ん中より下に見えないように） */
   /* 使い方：［数字］題名 を横1行、説明はその下（縦を取らない） */
@@ -215,6 +219,11 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
   <div class="sc"><span>SCROLL</span><svg width="16" height="64" viewBox="0 0 16 64" aria-hidden="true"><path d="M8 0V61.5M0.5 40.5L8 61.2" fill="none" stroke="#e6e9ee" stroke-width="1.2" stroke-linecap="butt" shape-rendering="geometricPrecision"/></svg></div>
 </section>
 <div class="fade"></div>
+<section class="concept"><div class="wrap">
+  <p>1/100 のプランから、1/50 の平面詳細図を描き起こす。<br>住宅設計の現場で、毎日のように繰り返されている工程。</p>
+  <p>その中にも、考えて納める「設計」と、<br>考えなくてもよい「作業」がある。</p>
+  <p>その作業を自動化し、時間を設計に使おう。</p>
+</div></section>
 <div class="vidw"><div class="vidrow">
   <div class="vid"><video id="demo" src="demo.webm" data-start="2.0" muted playsinline autoplay preload="auto"></video></div>
   <div class="wrap"><div class="how4" id="how">
