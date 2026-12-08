@@ -52,3 +52,8 @@ footer .sns a:hover { color:var(--accent); }
 @media (prefers-reduced-motion:reduce) {
   body.home .sitehdr, body.home.scrolled .sitehdr { transition:none; }
 }
+
+/* フッター：ヘッダーと同じ黒の帯 */
+body > footer { background:#0b0d11; color:#c3c8cf; border-top:0; }
+body > footer a, body > footer .sns a { color:#fff; }
+body > footer .sns a:hover { color:#9fb3ff; }
