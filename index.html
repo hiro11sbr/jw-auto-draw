@@ -71,21 +71,15 @@ main { position:relative; }
 /* ===== デモ動画と使い方（01〜04） ===== */
 .vidw { position:relative; z-index:2; }
 /* コンセプト：FV の下、動画の前。短い行・広い字間・大きな余白 */
-.concept { position:relative; overflow:hidden; min-height:150vh; display:flex; align-items:center; padding:0 0 104px; background:var(--paper); }   /* 地を塗って、後ろの白い図（画面に固定の図）を隠す */
-.concept .wrap { position:relative; z-index:1; width:100%; }
-.concept::after { content:""; position:absolute; right:-4%; top:calc(50% - 30px); transform:translateY(-50%); width:min(56vw,860px); aspect-ratio:640/520; background:url(plan_dark.svg?v=9) 13.1% 86.1%/287% auto no-repeat; opacity:.85; -webkit-mask:radial-gradient(closest-side,#000 60%,transparent 100%); mask:radial-gradient(closest-side,#000 60%,transparent 100%); pointer-events:none; }   /* 右の図：黒線の平面図の一部を拡大して切り取る */
+.concept { position:relative; overflow:hidden; min-height:calc(150vh - 400px); display:flex; align-items:center; padding:0 0 400px; background:var(--paper); }   /* 地を塗って、後ろの白い図（画面に固定の図）を隠す */
+.concept .wrap { position:relative; z-index:1; width:100%; left:100px; }
+.concept::after { content:""; position:absolute; right:-4%; top:calc(50% - 130px); transform:translateY(-50%); width:min(56vw,860px); aspect-ratio:640/520; background:url(plan_dark.svg?v=9) 13.1% 86.1%/287% auto no-repeat; opacity:.85; -webkit-mask:radial-gradient(closest-side,#000 60%,transparent 100%); mask:radial-gradient(closest-side,#000 60%,transparent 100%); pointer-events:none; }   /* 右の図：黒線の平面図の一部を拡大して切り取る */
 .concept p { font-size:clamp(17px,1.25vw,22px); font-weight:400; line-height:2.4; letter-spacing:.2em; color:var(--ink); }
 .concept p + p { margin-top:2.4em; }
 .vidrow { display:grid; grid-template-columns:1fr; background:transparent; }
 .vid { aspect-ratio:16/9; position:relative; overflow:hidden; background:#0b0d11; border:0; }
 /* タッチ端末：操作は隠しておき、動画を1回タップすると出る（YouTube と同じ）。数秒たつと消える */
 .vid video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
-.how4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
-.how4 > div { display:flex; align-items:center; gap:16px; padding:var(--row) 20px; min-height:0; }
-.how4 > div:first-child { padding-left:4px; }
-.how4 .n { font:500 26px/1 var(--sans); font-style:normal; color:var(--accent); width:34px; flex:none; }   /* 数字は等幅（Mono）でなく、本文と同じ Sans */
-.how4 p { margin:0; }
-.how4 b { display:block; color:var(--ink); font-size:16.5px; line-height:1.4; }
 
 /* ===== 本文の各節 ===== */
 /* 余白の決まり：節と節の間＝--sec、見出しから中身まで＝--head（動画・使い方／できること／対応するCAD／注意事項／広告で共通） */
@@ -179,17 +173,13 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
   .detail.zoom { overflow:hidden; }   /* 注記の文字が小さくならないよう、右側（出隅と注記）を拡大して見せる */
   .detail.zoom img, .detail.zoom .cal { transform:scale(1.55); transform-origin:80% 42%; }
   .concept p { font-size:15px; letter-spacing:.12em; line-height:2.2; }
-  .concept { min-height:120vh; }
+  .concept { min-height:120vh; padding:96px 0; }
+  .concept .wrap { left:0; }
   .concept::after { width:90vw; right:-30%; opacity:.35; }
   .sec h2 { font-size:clamp(22px,6.3vw,32px); text-wrap:balance; }
   .fb { padding-top:max(0px, calc(44vh - 76px - var(--lw) * .1483)); }   /* ロゴを、やや上へ（真ん中より下に見えないように） */
   /* 使い方：［数字］題名 を横1行、説明はその下（縦を取らない） */
-  .how4 { grid-template-columns:1fr 1fr; }
-  .how4 > div, .how4 > div:first-child { display:grid; grid-template-columns:auto 1fr; align-items:baseline; column-gap:8px; row-gap:2px; padding:var(--row) 10px; }
-  .how4 p { display:contents; }
-  .how4 .n { width:auto; font-size:20px; }
-  .how4 b { font-size:15px; }
-  .cadrow { grid-template-columns:1fr; gap:28px; }
+            .cadrow { grid-template-columns:1fr; gap:28px; }
   .getbtn { margin-top:48px; }
   .getbtn .btn6 { padding:11px 56px; }
   /* 対応CAD：1項目ずつ横線で区切り、縦に並べる（4つが1つに見えない） */
@@ -235,12 +225,6 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
 </div></section>
 <div class="vidw"><div class="vidrow">
   <div class="vid"><video id="demo" src="demo.webm" data-start="2.0" muted playsinline autoplay preload="auto"></video></div>
-  <div class="wrap"><div class="how4" id="how">
-    <div><i class="n">01</i><p><b>図面を読み込む</b></p></div>
-    <div><i class="n">02</i><p><b>仕様を設定する</b></p></div>
-    <div><i class="n">03</i><p><b>図面を出力する</b></p></div>
-    <div><i class="n">04</i><p><b>ダウンロードする</b></p></div>
-  </div></div>
 </div></div>
 
 <main>
