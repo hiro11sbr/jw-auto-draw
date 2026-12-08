@@ -90,7 +90,7 @@ main { position:relative; }
 .sec h2 { font-weight:800; font-size:clamp(34px,3.8vw,64px); line-height:1.4; margin-bottom:8px; }
 /* できること：大きな見出し＋大きな図を、左右入れ替えで3段。図は淡い青灰色の面の上に浮かせる */
 :root { --tint:#fbfbfb; }
-.feats { display:grid; gap:128px; margin-top:calc(var(--head) + 24px); }
+.feats { display:grid; gap:clamp(140px,13vw,280px); margin-top:calc(var(--head) + 24px); }
 .feat > * { min-width:0; }
 .feat { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:72px; align-items:center; }
 .feat.rev { grid-template-columns:minmax(0,7fr) minmax(0,5fr); }
