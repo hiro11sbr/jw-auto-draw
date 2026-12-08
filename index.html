@@ -73,7 +73,7 @@ main { position:relative; }
 /* コンセプト：FV の下、動画の前。短い行・広い字間・大きな余白 */
 .concept { position:relative; overflow:hidden; min-height:150vh; display:flex; align-items:center; padding:96px 0; background:var(--paper); }   /* 地を塗って、後ろの白い図（画面に固定の図）を隠す */
 .concept .wrap { position:relative; z-index:1; width:100%; }
-.concept::after { content:""; position:absolute; right:-4%; top:50%; transform:translateY(-50%); width:min(56vw,860px); aspect-ratio:640/520; background:url(plan_dark.svg?v=3) 25.4% 80.4%/287% auto no-repeat; opacity:.85; -webkit-mask:radial-gradient(closest-side,#000 60%,transparent 100%); mask:radial-gradient(closest-side,#000 60%,transparent 100%); pointer-events:none; }   /* 右の図：黒線の平面図の一部を拡大して切り取る */
+.concept::after { content:""; position:absolute; right:-4%; top:50%; transform:translateY(-50%); width:min(56vw,860px); aspect-ratio:640/520; background:url(plan_dark.svg?v=4) 25.4% 80.4%/287% auto no-repeat; opacity:.85; -webkit-mask:radial-gradient(closest-side,#000 60%,transparent 100%); mask:radial-gradient(closest-side,#000 60%,transparent 100%); pointer-events:none; }   /* 右の図：黒線の平面図の一部を拡大して切り取る */
 .concept p { font-size:clamp(17px,1.25vw,22px); font-weight:400; line-height:2.4; letter-spacing:.2em; color:var(--ink); }
 .concept p + p { margin-top:2.4em; }
 .vidrow { display:grid; grid-template-columns:1fr; background:transparent; }
