@@ -70,7 +70,9 @@ main { position:relative; }
 /* ===== デモ動画と使い方（01〜04） ===== */
 .vidw { position:relative; z-index:2; }
 /* コンセプト：FV の下、動画の前。短い行・広い字間・大きな余白 */
-.concept { padding:clamp(48px,5vw,96px) 0 clamp(120px,12vw,240px); }
+.concept { position:relative; overflow:hidden; min-height:150vh; display:flex; align-items:center; padding:96px 0; background:var(--paper); }   /* 地を塗って、後ろの白い図（画面に固定の図）を隠す */
+.concept .wrap { position:relative; z-index:1; width:100%; }
+.concept::after { content:""; position:absolute; right:-4%; top:50%; transform:translateY(-50%); width:min(56vw,860px); aspect-ratio:640/520; background:url(bg_plan2_dark.svg) -595px -42px/1700px auto no-repeat; opacity:.85; -webkit-mask:radial-gradient(closest-side,#000 60%,transparent 100%); mask:radial-gradient(closest-side,#000 60%,transparent 100%); pointer-events:none; }   /* 右の図：黒線版（bg_plan2_dark.svg） */
 .concept p { font-size:clamp(17px,1.25vw,22px); font-weight:400; line-height:2.4; letter-spacing:.2em; color:var(--ink); }
 .concept p + p { margin-top:2.4em; }
 .vidrow { display:grid; grid-template-columns:1fr; background:transparent; }
@@ -177,6 +179,8 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
   .detail.zoom { overflow:hidden; }   /* 注記の文字が小さくならないよう、右側（出隅と注記）を拡大して見せる */
   .detail.zoom img, .detail.zoom .cal { transform:scale(1.55); transform-origin:80% 42%; }
   .concept p { font-size:15px; letter-spacing:.12em; line-height:2.2; }
+  .concept { min-height:120vh; }
+  .concept::after { width:90vw; right:-30%; opacity:.35; }
   .sec h2 { font-size:clamp(22px,6.3vw,32px); text-wrap:balance; }
   .fb { padding-top:max(0px, calc(44vh - 76px - var(--lw) * .1483)); }   /* ロゴを、やや上へ（真ん中より下に見えないように） */
   /* 使い方：［数字］題名 を横1行、説明はその下（縦を取らない） */
