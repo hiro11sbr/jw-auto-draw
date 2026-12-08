@@ -54,6 +54,9 @@ footer .sns a:hover { color:var(--accent); }
 }
 
 /* フッター：ヘッダーと同じ黒の帯 */
-body > footer { background:#0b0d11; color:#c3c8cf; border-top:0; }
+body > footer { background:#0b0d11; color:#c3c8cf; border-top:0; padding:14px 0 16px; font-size:12px; }
+body > footer .sns { margin-top:2px; }
+body > footer .sns a { min-height:32px; }
+body > footer .sns svg { width:18px; height:18px; }
 body > footer a, body > footer .sns a { color:#fff; }
 body > footer .sns a:hover { color:#9fb3ff; }
