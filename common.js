@@ -6,7 +6,7 @@
      各CADの詳細ページは cad-〇〇.html という名前にして、この一覧の「子」として扱う（増えても、ナビはこのまま）。 */
   var NAV = [
     ["index.html", "トップ", function (c) { return c === "index"; }],
-    ["index.html#cad", "対応CAD", function (c) { return c.indexOf("cad-") === 0; }],
+    ["cad.html", "対応CAD", function (c) { return c === "cad" || c.indexOf("cad-") === 0; }],
     ["howto.html", "使い方", function (c) { return c === "howto"; }],
     ["faq.html", "FAQ", function (c) { return c === "faq"; }],
     ["story.html", "開発の経緯", function (c) { return c === "story"; }]
