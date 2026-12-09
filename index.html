@@ -439,7 +439,7 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
 
 <script>
 /* ダウンロードボタン：zip のダウンロードを始め、そのまま準備ページ（setup.html）へ移る */
-document.querySelectorAll("a[data-setup]").forEach(function(a){ a.addEventListener("click",function(){ setTimeout(function(){ location.href=a.getAttribute("data-setup"); },900); }); });
+document.querySelectorAll("a[data-setup]").forEach(function(a){ a.addEventListener("click",function(){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:"download",title:"ダウンロード",event:true}); }catch(e){} setTimeout(function(){ location.href=a.getAttribute("data-setup"); },900); }); });
 </script>
 </body>
 </html>
