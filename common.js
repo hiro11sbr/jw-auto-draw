@@ -5,10 +5,10 @@
      「対応CAD」の行き先は、特定の1製品ではなく、トップの「対応する3D CAD」（一覧）。
      各CADの詳細ページは cad-〇〇.html という名前にして、この一覧の「子」として扱う（増えても、ナビはこのまま）。 */
   var NAV = [
+    ["index.html", "トップ", function (c) { return c === "index" || c === ""; }],
     ["cad.html", "対応CAD", function (c) { return c === "cad" || c.indexOf("cad-") === 0; }],
     ["howto.html", "使い方", function (c) { return c === "howto"; }],
-    ["setup.html", "準備", function (c) { return c === "setup"; }],
-    ["faq.html", "よくある質問", function (c) { return c === "faq"; }]
+    ["setup.html", "準備", function (c) { return c === "setup"; }]
   ];
   /* ナビ右端のダウンロード（PC の幅だけ表示。スマホでは使えないため出さない） */
   var DL = '<a class="navdl" href="jw-auto-draw.zip" download="jw-auto-draw.zip" data-setup="setup.html">ダウンロード</a>';
