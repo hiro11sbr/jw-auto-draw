@@ -127,7 +127,7 @@ tr:nth-child(odd) > th, tr:nth-child(odd) > td { background:rgba(21,24,27,.05); 
 .flow { list-style:none; margin:40px 0 0; padding:0 0 0 56px; position:relative; }
 .flow::before { content:""; position:absolute; left:11px; top:10px; bottom:30px; width:3px; background:#15181b; }
 .flow li { position:relative; padding-bottom:44px; }
-.flow li::before { content:""; position:absolute; left:-54px; top:4px; width:16px; height:16px; border:3px solid #15181b; border-radius:50%; background:#f2f2f2; }
+.flow li::before { content:""; position:absolute; left:-54px; top:7px; width:16px; height:16px; border:3px solid #15181b; border-radius:50%; background:#f2f2f2; }
 .flow .no { display:inline-block; font-size:15px; letter-spacing:.2em; background:#15181b; color:#f2f2f2; padding:4px 12px; margin-bottom:10px; }
 .flow b { display:block; font-size:24px; font-weight:700; margin-bottom:8px; }
 .flow p { font-size:19px; line-height:1.85; color:#2b2f33; max-width:46em; margin:0; }
