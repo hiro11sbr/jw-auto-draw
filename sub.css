@@ -122,3 +122,14 @@ th, td { background:transparent; padding:18px 24px; }
 th + td { padding-left:0; }
 tr:nth-child(odd) > th, tr:nth-child(odd) > td { background:rgba(21,24,27,.05); }
 @media (max-width:760px) { .rows > div { padding:14px 16px; } th, td { padding:12px 16px; } th + td { padding-left:16px; padding-top:0; } }
+
+/* 使い方の手順：左に太い軸1本、各手順に中抜きの丸と黒い「STEP」の札（2026-12-15 ユーザー採用：表をやめる） */
+.flow { list-style:none; margin:40px 0 0; padding:0 0 0 56px; position:relative; }
+.flow::before { content:""; position:absolute; left:11px; top:10px; bottom:30px; width:3px; background:#15181b; }
+.flow li { position:relative; padding-bottom:44px; }
+.flow li::before { content:""; position:absolute; left:-54px; top:4px; width:16px; height:16px; border:3px solid #15181b; border-radius:50%; background:#f2f2f2; }
+.flow .no { display:inline-block; font-size:15px; letter-spacing:.2em; background:#15181b; color:#f2f2f2; padding:4px 12px; margin-bottom:10px; }
+.flow b { display:block; font-size:24px; font-weight:700; margin-bottom:8px; }
+.flow p { font-size:19px; line-height:1.85; color:#2b2f33; max-width:46em; margin:0; }
+.flow p small { display:block; font-size:16px; color:#6a7078; }
+@media (max-width:760px) { .flow { padding-left:40px; } .flow li::before { left:-38px; } .flow b { font-size:20px; } .flow p { font-size:17px; } }
