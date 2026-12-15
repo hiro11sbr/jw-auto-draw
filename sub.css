@@ -2,7 +2,7 @@
    cad-walkinhome.html / story.html / howto.html / faq.html が読み込む。
    ヘッダーは common.css へ移した。それ以外は、色・余白・線とも元のまま。
    ※ 末尾の「追加の部品」だけが、新ページ用。既存の線・色・余白のルールで作ってある。 */
-:root { --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","游ゴシック Medium","Yu Gothic Medium",游ゴシック体,YuGothic,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif; --mono:"Libre Caslon Text",var(--sans);  --paper:#f2f2f2; --ink:#15181b; --mu:#6a6e72; --ln:#cfcbc2; --blue:#2457f5; --dark:#0b0d11; --accent:#13254d; }
+:root { --sans:'Noto Sans JP',-apple-system,BlinkMacSystemFont,"Helvetica Neue","游ゴシック Medium","Yu Gothic Medium",游ゴシック体,YuGothic,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif; --mono:"Libre Caslon Text",var(--sans);  --paper:#f2f2f2; --ink:#15181b; --mu:#6a6e72; --ln:#cfcbc2; --blue:#2457f5; --dark:#0b0d11; --accent:#13254d; }
 * { box-sizing:border-box; margin:0; }
 html { background:var(--paper); }
 body { background:var(--paper); color:var(--ink); font:16px/1.9 var(--sans); }
@@ -67,7 +67,7 @@ figure.ph figcaption { margin-top:10px; font-size:12.5px; color:var(--mu); lette
 /* 対応CAD一覧：CADごとのボタン（白いボタンと見分けるため、黒地に白文字）。行の間に横線は入れない */
 .cadbtns { display:flex; flex-direction:column; align-items:flex-start; gap:16px; margin:40px 0 72px; }
 .cadbtn { display:inline-flex; align-items:center; justify-content:space-between; gap:40px; min-width:min(420px,100%); padding:18px 28px; background:#15181b; color:#f2f2f2; border:1px solid #15181b; text-decoration:none; font-family:'Noto Sans JP',sans-serif; font-weight:400; font-size:20px; letter-spacing:.06em; }
-.cadbtn svg { flex:none; width:44px; height:10px; overflow:visible; }
+.cadbtn svg { flex:none; width:44px; height:18px; overflow:visible; }
 /* 乗せた時：白い面が左から右へ流れ込み、文字は黒に、矢印は右へ伸びる */
 .cadbtn { position:relative; overflow:hidden; isolation:isolate; transition:color .45s cubic-bezier(.6,0,.2,1); }
 .cadbtn::before { content:""; position:absolute; inset:0; background:#f2f2f2; transform:scaleX(0); transform-origin:left; transition:transform .45s cubic-bezier(.6,0,.2,1); z-index:-1; }

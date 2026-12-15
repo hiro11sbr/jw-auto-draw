@@ -22,7 +22,7 @@ body.home.scrolled .sitehdr { transform:none; visibility:visible; transition:tra
 .next a { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:28px 0; border-bottom:1px solid var(--ln); color:var(--ink); text-decoration:none; }
 .next em { display:block; font:500 13px/1.6 var(--mono); font-style:normal; letter-spacing:.2em; color:var(--accent); }
 .next b { display:block; font-size:20px; line-height:1.6; font-weight:700; }
-.next svg { flex:none; width:44px; height:10px; overflow:visible; }
+.next svg { flex:none; width:44px; height:18px; overflow:visible; }
 .next a:hover { color:var(--accent); }
 
 /* トップへ戻る */
