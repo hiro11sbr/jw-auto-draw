@@ -199,6 +199,21 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
   .adgrid { grid-template-columns:1fr; }
 }
 }
+
+/* 見出し：画面の左端から 2/3 まで黒い帯を伸ばし、文字を白抜きにする。帯の右端は台形に切り、細くなる3本の帯で途切れさせ、下の縁だけ細線で延ばす（ロゴの補助線と同じ考え方）。
+   文字の下端と帯の下端をそろえる（.ht を .325em 下げる）。見出しの下の横線は使わない */
+.sec h2 { font-size:clamp(26px,2.3vw,40px); font-weight:400; line-height:1.5; letter-spacing:.16em; color:#f2f2f2; margin-bottom:0; white-space:nowrap; }
+.sec h2::before { inset:0 auto 0 calc(50% - 50vw); width:66.667vw; background:#15181b; opacity:1; filter:none; z-index:0; }
+.sec h2::after { content:""; position:absolute; top:-.35em; left:calc(50% - 50vw + 66.667vw); width:5em; height:2.2em; background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='88'%20viewBox='0%200%20200%2088'%3E%3Cpolygon%20fill='%2315181b'%20points='0,14%2014,14%2038,74%200,74'/%3E%3Cpolygon%20fill='%2315181b'%20points='22,14%2042,14%2066,74%2046,74'/%3E%3Cpolygon%20fill='%2315181b'%20points='50,14%2063,14%2087,74%2074,74'/%3E%3Cpolygon%20fill='%2315181b'%20points='71,14%2078,14%20102,74%2095,74'/%3E%3Cline%20stroke='%2315181b'%20stroke-width='1'%20x1='0'%20y1='73.5'%20x2='190'%20y2='73.5'/%3E%3C/svg%3E") no-repeat 0 0/auto 100%; pointer-events:none; }
+.sec h2 .ht { position:relative; top:.325em; }
+.sec h2 .adtag { position:relative; color:#f2f2f2; border-color:rgba(242,242,242,.7); }
+.cads, .pre { border-top:0; }
+.adgrid { border-top-color:var(--ln); }
+@media (max-width:820px) {
+  .sec h2 { width:fit-content; font-size:20px; letter-spacing:.12em; padding-right:.4em; text-wrap:nowrap; }
+  .sec h2::before { left:-100vw; width:calc(100vw + 100%); }
+  .sec h2::after { left:100%; }
+}
 </style>
 <script>document.addEventListener("DOMContentLoaded",function(){var b=document.querySelector(".sc .scbar");if(!b)return;function f(){var h=b.clientHeight,d="M8 0V"+(h-.3)+"L0.5 "+(h-21);b.querySelectorAll("path").forEach(function(p){p.setAttribute("d",d)})}f();addEventListener("resize",f)});</script>
 <script>try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){} window.addEventListener("load",function(){ if(!location.hash) window.scrollTo(0,0); });</script>
@@ -233,7 +248,7 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
 <div class="scatter" aria-hidden="true"><i style="--src:url(bg_plan.svg);--z:1100px;--bx:-55px;--by:-192px;top:3%;left:-4%;"></i><i style="--src:url(bg_plan2.svg);--z:1700px;--bx:-595px;--by:-42px;top:20%;right:-5%;"></i><i style="--src:url(bg_plan.svg);--z:1100px;--bx:-55px;--by:-715px;bottom:12%;left:-3%;"></i><i style="--src:url(bg_plan2.svg);--z:1700px;--bx:-42px;--by:-42px;bottom:-3%;right:-6%;"></i></div>
 <div class="wrap">
   <section class="sec" id="what">
-    <h2>このプログラムができること</h2>
+    <h2><span class="ht">このプログラムができること</span></h2>
     <div class="feats">
       <article class="feat">
         <div>
@@ -279,7 +294,7 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
   </section>
 
   <section class="sec" id="cad">
-    <h2>対応する3D CAD</h2>
+    <h2><span class="ht">対応する3D CAD</span></h2>
     <div class="cadrow">
       <div class="cads">
         <div class="on"><em>対応済</em><b>ウォークインホーム</b><a class="btn6 wide" href="cad.html"><svg aria-hidden="true"><path class="b" pathLength="100"/><path class="r" pathLength="100"/></svg><span><span>対応CADの</span> <span>一覧はこちら</span></span></a></div>
@@ -288,7 +303,7 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
   </section>
 
   <section class="sec" id="limits">
-    <h2>注意事項</h2>
+    <h2><span class="ht">注意事項</span></h2>
     <div class="pre">
       <div><em>免責</em><p>本ツールは無償で提供しています。出力内容の確認と、利用の判断は、利用者が行うものとします。利用により生じた損害について、作者は責任を負いません。</p></div>
       <div><em>出力</em><p>出力形式は、Jw_cad図面データ（.jww）です。</p></div>
@@ -304,7 +319,7 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
 
   <!-- 広告の置き場所（見出し「作図環境を整える」）：リンクが届いたら、下の3つの箱の中身（.adbox の中）に、広告のタグ（リンク）を貼る。使わない箱は、箱ごと消す -->
   <section class="sec" id="ads">
-    <h2>作図環境を整える<span class="adtag">広告</span></h2>
+    <h2><span class="ht">作図環境を整える</span><span class="adtag">広告</span></h2>
     <div class="adgrid">
       <div class="adbox"><span class="adtag">広告</span><div class="adin"><a class="adcard" href="https://af.moshimo.com/af/c/click?a_id=5914011&amp;p_id=54&amp;pc_id=54&amp;pl_id=27059&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F17700134%2F" target="_blank" rel="sponsored nofollow noopener"><span class="adimg"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2272/9784767832272_1_3.jpg" alt="やさしく学ぶ Jw_cad 8《デラックス版》" loading="lazy"></span><span class="adname">やさしく学ぶ Jw_cad 8《デラックス版》</span><span class="adbtn">楽天市場で見る</span></a></div></div>
       <div class="adbox"><span class="adtag">広告</span><div class="adin"><a class="adcard" href="https://af.moshimo.com/af/c/click?a_id=5914011&amp;p_id=54&amp;pc_id=54&amp;pl_id=27059&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkitcut-ps%2F51661736741-1%2F" target="_blank" rel="sponsored nofollow noopener"><span class="adimg"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/kitcut-ps/cabinet/item/153/p-269613.jpg" alt="iClever ワイヤレステンキー KP09" loading="lazy"></span><span class="adname">iClever ワイヤレステンキー KP09</span><span class="adbtn">楽天市場で見る</span></a></div></div>
