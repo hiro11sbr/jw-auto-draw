@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Jw-AUTO DRAW｜間取りをJw_cadに変換する">
 <meta name="twitter:description" content="間取り図を読み取り、Jw_cadの平面詳細図を生成する無償のプログラム">
 <meta name="twitter:image" content="https://hiro11sbr.github.io/jw-auto-draw/ogp.jpg">
-<link rel="stylesheet" href="common.css?v=20261216d">
+<link rel="stylesheet" href="common.css?v=20261216e">
 <style>
 /* ===== 基本 ===== */
 :root { --sans:'Noto Sans JP',-apple-system,BlinkMacSystemFont,"Helvetica Neue","游ゴシック Medium","Yu Gothic Medium",游ゴシック体,YuGothic,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif; --mono:var(--sans); --paper:#e9e9e9; --ink:#15181b; --mu:#3d4145; --ln:rgba(21,24,27,.24); --accent:#13254d; }
@@ -224,9 +224,9 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
 .cadcards li.nc { display:grid; grid-template-columns:34px 1fr; width:400px; padding:0; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 24px -14px rgba(0,0,0,.28); }
 .cadcards li.nc::before, .cadcards li.nc::after { content:none; }
 .nc .bar { background:#0b0d11; display:flex; align-items:center; justify-content:center; }
-.nc .bar span { writing-mode:vertical-rl; color:#f2f2f2; font-size:10px; letter-spacing:.32em; white-space:nowrap; }
+.nc .bar span { writing-mode:vertical-rl; transform:rotate(180deg); color:#f2f2f2; font-size:10px; letter-spacing:.32em; white-space:nowrap; }
 .nc .in { padding:20px 26px 30px; }
-.nc .no { display:block; font-size:11px; letter-spacing:.3em; color:#8a9099; }
+.nc .no { display:block; font-size:11px; letter-spacing:.08em; color:#8a9099; }
 .nc b { display:block; font-weight:500; font-size:clamp(20px,1.6vw,24px); letter-spacing:.08em; margin-top:4px; white-space:nowrap; }
 .nc .ft { position:absolute; left:0; right:0; bottom:0; height:9px; pointer-events:none; }
 .nc .ft { --sw:calc(9px * 220 / 60); }
@@ -265,7 +265,7 @@ body { font-size:22px; }
   .concept { min-height:0; padding:0 0 169px; }   /* 最初の画面の下の文字群：前回からさらに上を200・下を150つめる（実寸で指定） */
   .vidw { margin-bottom:50px; }
   #what { padding-top:90px; }   /* 動画の下：さらに150つめる */
-  .feats { margin-top:102px; }   /* 1つ目の見出しの下：さらに50つめる */
+  .feats { margin-top:22px; }   /* 1つ目の見出しの下：さらに80つめる（2026-12-16） */
   #cad .cadrow { margin-top:calc(var(--sec) - 50px); align-items:center; }   /* 対応する3D CADの下を50つめる。カードとボタンは中央 */
   #cad .cadcards { align-self:center; }
   #cad .btn6.cadgo { align-self:center; }
@@ -305,7 +305,7 @@ body { font-size:22px; }
 </head>
 <body class="home">
 <header class="sitehdr" id="sitehdr"></header>
-<script src="common.js?v=20261216d"></script>
+<script src="common.js?v=20261216e"></script>
 <section class="first">
   <div class="bgw"><img src="bg.png" alt=""><div class="sh"></div></div>
   <div class="wrap fh"></div>
