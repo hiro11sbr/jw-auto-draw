@@ -172,3 +172,8 @@ tr:nth-child(odd) > th, tr:nth-child(odd) > td { background:rgba(21,24,27,.05); 
   .rows > div, #limits .rows > div { padding-top:10px; padding-bottom:10px; }
   .rows p + p { margin-top:2px; }
 }
+/* 各CADの詳細ボタン（スマホ）：文字は折り返さず1行、矢印は右下 */
+@media (max-width:760px) {
+  .cadbtn { display:block; width:100%; white-space:nowrap; padding:18px 20px 30px; }
+  .cadbtn svg { position:absolute; right:16px; bottom:12px; width:36px; }
+}
