@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Jw-AUTO DRAW｜間取りをJw_cadに変換する">
 <meta name="twitter:description" content="間取り図を読み取り、Jw_cadの平面詳細図を生成する無償のプログラム">
 <meta name="twitter:image" content="https://hiro11sbr.github.io/jw-auto-draw/ogp.jpg">
-<link rel="stylesheet" href="common.css?v=20261216f">
+<link rel="stylesheet" href="common.css?v=20261216g">
 <style>
 /* ===== 基本 ===== */
 :root { --sans:'Noto Sans JP',-apple-system,BlinkMacSystemFont,"Helvetica Neue","游ゴシック Medium","Yu Gothic Medium",游ゴシック体,YuGothic,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif; --mono:var(--sans); --paper:#e9e9e9; --ink:#15181b; --mu:#3d4145; --ln:rgba(21,24,27,.24); --accent:#13254d; }
@@ -266,7 +266,7 @@ body { font-size:22px; }
   .vidw { margin-bottom:50px; }
   #what { padding-top:90px; }   /* 動画の下：さらに150つめる */
   .feats { margin-top:22px; }   /* 1つ目の見出しの下：さらに80つめる（2026-12-16） */
-  #cad .cadrow { margin-top:calc(var(--sec) - 50px); align-items:center; }   /* 対応する3D CADの下を50つめる。カードとボタンは中央 */
+  #cad .cadrow { margin-top:calc(var(--sec) - 100px); align-items:center; }   /* さらに50つめる（2026-12-16） */   /* 対応する3D CADの下を50つめる。カードとボタンは中央 */
   #cad .cadcards { align-self:center; }
   #cad .btn6.cadgo { align-self:center; }
   body { font-size:16px; line-height:1.8; }
@@ -325,6 +325,10 @@ body { background:#0b0d11; color:var(--ink); }
 .adcard .adbtn { background:linear-gradient(#0b0d11,#0b0d11) no-repeat 0 0/0% 100%, #e8eaed; color:#0b0d11; }
 .adcard:hover .adbtn { color:#e8eaed; box-shadow:inset 0 0 0 1px #e8eaed; }
 .adtag { border-color:var(--mu); color:var(--mu); }
+/* 名刺は縦に並べる（ウォークインホームの下にエース）。作成中は小さく添える */
+.cadcards { flex-direction:column; gap:24px; }
+.nc b small { font-size:.6em; font-weight:400; letter-spacing:.06em; color:#8d939b; margin-left:.4em; }
+@media (max-width:760px) { .cadcards { gap:16px; } }
 </style>
 <script>document.addEventListener("DOMContentLoaded",function(){var b=document.querySelector(".sc .scbar");if(!b)return;function f(){var h=b.clientHeight,d="M8 0V"+(h-.3)+"L0.5 "+(h-(innerWidth<=760?16:21));b.querySelectorAll("path").forEach(function(p){p.setAttribute("d",d)})}f();addEventListener("resize",f)});</script>
 <script>try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){} window.addEventListener("load",function(){ if(!location.hash) window.scrollTo(0,0); });</script>
@@ -335,7 +339,7 @@ body { background:#0b0d11; color:var(--ink); }
 </head>
 <body class="home">
 <header class="sitehdr" id="sitehdr"></header>
-<script src="common.js?v=20261216f"></script>
+<script src="common.js?v=20261216g"></script>
 <section class="first">
   <div class="bgw"><img src="bg.png" alt=""><div class="sh"></div></div>
   <div class="wrap fh"></div>
@@ -369,7 +373,7 @@ body { background:#0b0d11; color:var(--ink); }
         <div class="fv">
           <div class="pair">
             <figure><img src="in_1F.jpg" alt="入力：3D CADの平面図（画像）"></figure>
-            <svg class="ar" width="96" height="16" viewBox="0 0 96 16" aria-hidden="true"><path d="M0 15H95.5M75.5 7.8L95.2 15" fill="none" stroke="#13254d" stroke-width="1.2" stroke-linecap="butt" shape-rendering="geometricPrecision"/></svg>
+            <svg class="ar" width="96" height="16" viewBox="0 0 96 16" aria-hidden="true"><path d="M0 15H95.5M75.5 7.8L95.2 15" fill="none" stroke="#e8eaed" stroke-width="1.2" stroke-linecap="butt" shape-rendering="geometricPrecision"/></svg>
             <figure class="out"><img src="out_1F.jpg" alt="出力：Jw_cadデータ（.jww）を表示した図"></figure>
           </div>
         </div>
@@ -407,7 +411,7 @@ body { background:#0b0d11; color:var(--ink); }
   <section class="sec" id="cad">
     <h2><span class="ht">対応する3D CAD</span></h2>
     <div class="cadrow">
-      <ul class="cadcards"><li class="nc"><span class="bar" aria-hidden="true"><span>3D CAD</span></span><span class="in"><span class="no">No.01</span><b>ウォークインホーム</b></span><i class="ft" aria-hidden="true"></i></li></ul>
+      <ul class="cadcards"><li class="nc"><span class="bar" aria-hidden="true"><span>3D CAD</span></span><span class="in"><span class="no">No.01</span><b>ウォークインホーム</b></span><i class="ft" aria-hidden="true"></i></li><li class="nc"><span class="bar" aria-hidden="true"><span>3D CAD</span></span><span class="in"><span class="no">No.02</span><b>エース<small>（作成中）</small></b></span><i class="ft" aria-hidden="true"></i></li></ul>
       <a class="btn6 cadgo" href="cad.html"><svg aria-hidden="true"><path class="b" pathLength="100"/><path class="r" pathLength="100"/></svg>対応CADの詳細<svg class="ar" width="44" height="18" viewBox="0 0 44 18" aria-hidden="true"><path d="M0 9H43.5M29.5 3.9L43.2 9" fill="none" stroke="currentColor" stroke-width="1.2" shape-rendering="geometricPrecision"/></svg></a>
     </div>
   </section>
