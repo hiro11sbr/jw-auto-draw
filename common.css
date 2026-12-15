@@ -160,3 +160,7 @@ body > footer .fcopy { margin-top:40px; }
 /* 地は黒（サイト全体、2026-12-16）。白いボタンも黒地に明るい枠へ */
 .btn6 { background:#0b0d11; color:var(--ink); border-color:var(--ink); }
 .btn6 .b { stroke:rgba(232,234,237,.3); }
+
+/* 「対応CADの詳細」型のボタン（トップと対応CAD一覧で共通） */
+.btn6.cadgo { flex:none; gap:16px; padding:11px 40px; margin:0; }
+.btn6.cadgo .ar { position:static; width:44px; height:18px; inset:auto; overflow:visible; }
