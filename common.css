@@ -88,11 +88,21 @@ footer .fnav a { color:var(--ink); }
 /* ボタンの文字は、最小サイズの決まりの例外（元の大きさのまま） */
 .btn6 { font-size:16px; }
 
-/* ヘッダーのダウンロード：白い枠の彗星が回る（.btn6 の白版）。下に小さく更新日 */
-.sitehdr .navdlw { position:relative; display:inline-flex; flex-direction:row-reverse; align-items:center; gap:14px; margin-left:8px; }   /* 更新日はボタンの左（ヘッダーの高さに収める） */
-.sitehdr nav a.navdl.btn6 { margin:0; padding:7px 22px; background:transparent; border:1px solid rgba(242,242,242,.35); color:#f2f2f2; font-size:14px; font-weight:400; letter-spacing:.14em; }
-.sitehdr nav a.navdl.btn6:hover { background:transparent; color:#fff; }
-.sitehdr .navdl.btn6 .b { stroke:rgba(242,242,242,.25); }
-.sitehdr .navdl.btn6 .r, .sitehdr .navdl.btn6 .s { stroke:#f2f2f2; }
+/* ヘッダーのダウンロード：JW AUTO DRAW の画面のボタンをまねる（細い白線の枠、光の帯が左から右へゆっくり流れ続ける、
+   触ると枠を一周引き直す、押すと左から白く塗る）。左に小さく更新日 */
+.sitehdr .navdlw { position:relative; display:inline-flex; flex-direction:row-reverse; align-items:center; gap:14px; margin-left:8px; }
+.sitehdr nav a.navdl.act { margin:0; position:relative; overflow:hidden; display:inline-flex; align-items:center; padding:9px 26px; border:0; background:#0b0d11; color:#fff; font-size:14px; font-weight:400; letter-spacing:.18em; text-decoration:none; transition:color .3s; }
+.navdl.act .f { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.navdl.act .f rect { fill:none; stroke:#fff; stroke-width:2; stroke-dasharray:100; stroke-dashoffset:0; }
+.navdl.act:hover .f rect { animation:dlbox .9s cubic-bezier(.2,.7,.2,1); }
+@keyframes dlbox { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
+.navdl.act .sw { position:absolute; top:0; bottom:0; width:60px; left:-90px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent); transform:skewX(-20deg); animation:dlsweep 3.4s ease-in-out infinite; pointer-events:none; }
+@keyframes dlsweep { 0% { left:-90px; } 55%, 100% { left:calc(100% + 30px); } }
+.navdl.act .fill { position:absolute; inset:0; background:#fff; transform:scaleX(0); transform-origin:left; transition:transform .45s cubic-bezier(.2,.7,.2,1); }
+.navdl.act .lb { position:relative; }
+.navdl.act:active .fill { transform:scaleX(1); }
+.sitehdr nav a.navdl.act:active { color:#0b0d11; }
+.sitehdr nav a.navdl.act:hover { background:#0b0d11; color:#fff; }
 .sitehdr .navdlw .upd { font:400 11px/1 var(--sans); letter-spacing:.12em; color:#8a9099; white-space:nowrap; }
 @media (max-width:760px) { .sitehdr .navdlw { display:none; } }
+@media (prefers-reduced-motion:reduce) { .navdl.act .sw { animation:none; opacity:0; } }
