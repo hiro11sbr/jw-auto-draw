@@ -177,3 +177,6 @@ tr:nth-child(odd) > th, tr:nth-child(odd) > td { background:rgba(21,24,27,.05); 
   .cadbtn { display:block; width:100%; white-space:nowrap; padding:18px 20px 30px; }
   .cadbtn svg { position:absolute; right:16px; bottom:12px; width:36px; }
 }
+
+/* スマホ：本文は文節で無理に折り返さず、幅を使う（2026-12-16） */
+@media (max-width:760px) { main p, main li { word-break:normal; text-wrap:wrap; } }
