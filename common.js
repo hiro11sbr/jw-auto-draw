@@ -12,7 +12,7 @@
   ];
   /* ナビ右端のダウンロード（PC の幅だけ表示。スマホでは使えないため出さない） */
   var DL = '<a class="navdl" href="jw-auto-draw.zip" download="jw-auto-draw.zip" data-setup="setup.html">ダウンロード</a>';
-  var LOGO = '<img class="logoimg" src="logo.png" alt="Jw-AUTO DRAW">';
+  var LOGO = '<img class="logoimg" src="logo.svg" alt="Jw-AUTO DRAW">';
   /* フッターの SNS リンク（全ページ共通）。リンク先を変えるときは、ここだけを直す */
   /* 各項目：［リンク先, 名前（読み上げ・ホバー用）, ロゴ（1色。色は文字と同じ）］ */
   var SNS = [
