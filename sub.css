@@ -6,7 +6,7 @@
 * { box-sizing:border-box; margin:0; }
 html { background:var(--paper); }
 body { background:var(--paper); color:var(--ink); font:16px/1.9 var(--sans); }
-.wrap { max-width:1080px; margin:0 auto; padding:0 32px; }
+.wrap { max-width:1600px; margin:0 auto; padding:0 32px; }   /* トップと同じ幅 */
 .top { background:var(--dark); color:#fff; padding:56px 0 64px; }
 .top .sub { color:#7c9bff; }
 .top h1 { font-size:clamp(28px,4vw,46px); font-weight:800; line-height:1.4; margin-top:10px; letter-spacing:.02em; }
@@ -72,3 +72,9 @@ figure.ph figcaption { margin-top:10px; font-size:12.5px; color:var(--mu); lette
 
 /* 行と行の間に横線を入れない（2026-12-15 ユーザー指示：今後一切使わない） */
 .rows, .rows > div, table, th, td { border-top:0; border-bottom:0; }
+
+/* 対応CAD一覧の入手ボタン（トップから移した） */
+.getbtn { display:flex; flex-direction:column; align-items:center; margin-top:72px; }
+.getbtn .btn6 { margin:0 8px; white-space:nowrap; }
+.getbtn .upd { margin-top:14px; font:400 12px/1 var(--mono); letter-spacing:.2em; color:var(--mu); }
+@media (max-width:760px) { .getbtn .btn6 { padding:11px 56px; } }

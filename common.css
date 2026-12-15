@@ -77,3 +77,10 @@ footer .fnav a { color:var(--ink); }
 
 /* 行と行の間に横線を入れない（2026-12-15 ユーザー指示：今後一切使わない） */
 .next, .next a { border-top:0; border-bottom:0; }
+
+/* 白いボタン（彗星の枠は common.js が動かす）。トップと対応CAD一覧で共通 */
+.btn6 { position:relative; display:inline-flex; align-items:center; margin:12px 8px 0; padding:11px 84px; background:#fff; color:var(--ink); border:1px solid var(--ink); text-decoration:none; font-weight:700; letter-spacing:.14em; }
+.btn6 svg { position:absolute; inset:-7px; width:calc(100% + 14px); height:calc(100% + 14px); overflow:visible; pointer-events:none; }
+.btn6 .b { fill:none; stroke:rgba(21,24,27,.28); stroke-width:1; }
+.btn6 .r { fill:none; stroke:var(--ink); stroke-width:2.5; stroke-linecap:butt; stroke-dasharray:0 1000; }
+.btn6 .s { fill:none; stroke:var(--ink); stroke-linecap:butt; stroke-dasharray:0 1000; }

@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Jw-AUTO DRAW｜間取りをJw_cadに変換する">
 <meta name="twitter:description" content="間取り図を読み取り、Jw_cadの平面詳細図を生成する無償のプログラム">
 <meta name="twitter:image" content="https://hiro11sbr.github.io/jw-auto-draw/ogp.jpg">
-<link rel="stylesheet" href="common.css?v=20261215b">
+<link rel="stylesheet" href="common.css?v=20261215c">
 <style>
 /* ===== 基本 ===== */
 :root { --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","游ゴシック Medium","Yu Gothic Medium",游ゴシック体,YuGothic,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif; --mono:"Libre Caslon Text",var(--sans); --paper:#e9e9e9; --ink:#15181b; --mu:#3d4145; --ln:rgba(21,24,27,.24); --accent:#13254d; }
@@ -73,7 +73,7 @@ main { position:relative; }
 /* コンセプト：FV の下、動画の前。短い行・広い字間・大きな余白 */
 .concept { position:relative; overflow:hidden; min-height:calc(150vh - 400px); display:flex; align-items:center; padding:0 0 400px; background:var(--paper); }   /* 地を塗って、後ろの白い図（画面に固定の図）を隠す */
 .concept .wrap { position:relative; z-index:1; width:100%; left:0; }
-.concept::after { content:""; position:absolute; right:-4%; top:calc(50% - 130px); transform:translateY(-50%); width:min(56vw,860px); aspect-ratio:640/520; background:url(plan_dark.svg?v=9) 13.1% 86.1%/287% auto no-repeat; opacity:.85; -webkit-mask:radial-gradient(closest-side,#000 60%,transparent 100%); mask:radial-gradient(closest-side,#000 60%,transparent 100%); pointer-events:none; }   /* 右の図：黒線の平面図の一部を拡大して切り取る */
+.concept::after { content:""; position:absolute; right:calc(-4% + 150px); top:calc(50% - 130px); transform:translateY(-50%); width:min(56vw,860px); aspect-ratio:640/520; background:url(plan_dark.svg?v=9) 13.1% 86.1%/287% auto no-repeat; opacity:.85; -webkit-mask:radial-gradient(closest-side,#000 60%,transparent 100%); mask:radial-gradient(closest-side,#000 60%,transparent 100%); pointer-events:none; }   /* 右の図：黒線の平面図の一部を拡大して切り取る */
 .concept p { font-size:clamp(17px,1.25vw,22px); font-weight:400; line-height:2.4; letter-spacing:.2em; color:var(--ink); }
 .concept p + p { margin-top:2.4em; }
 .vidrow { display:grid; grid-template-columns:1fr; background:transparent; }
@@ -129,11 +129,6 @@ main { position:relative; }
 .getbtn .upd { margin-top:14px; font:400 12px/1 var(--mono); letter-spacing:.2em; color:var(--mu); }
 
 /* 入手ボタン（彗星の枠は下の script が動かす） */
-.btn6 { position:relative; display:inline-flex; align-items:center; margin:12px 8px 0; padding:11px 84px; background:#fff; color:var(--ink); border:1px solid var(--ink); text-decoration:none; font-weight:700; letter-spacing:.14em; }
-.btn6 svg { position:absolute; inset:-7px; width:calc(100% + 14px); height:calc(100% + 14px); overflow:visible; pointer-events:none; }
-.btn6 .b { fill:none; stroke:rgba(21,24,27,.28); stroke-width:1; }
-.btn6 .r { fill:none; stroke:var(--ink); stroke-width:2.5; stroke-linecap:butt; stroke-dasharray:0 1000; }
-.btn6 .s { fill:none; stroke:var(--ink); stroke-linecap:butt; stroke-dasharray:0 1000; }
 .btn6.wide span span { display:inline-block; }   /* 折り返すときは、フレーズの切れ目で（1文字だけ落ちない） */
 .btn6.wide { display:flex; justify-content:center; text-align:center; margin:16px 0 0; padding:14px 16px; font-size:15px; line-height:1.6; letter-spacing:.08em; }   /* 対応CADの項目に置く、幅いっぱいのボタン（2行になってもよい） */
 
@@ -207,9 +202,21 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
 .sec h2 .ht { position:relative; top:.17em; }   /* 細い Noto Sans JP の字面の下端＝帯の下端 */
 .sec h2 .adtag { position:relative; color:#f2f2f2; border-color:rgba(242,242,242,.7); }
 .cads, .pre { border-top:0; }
+/* 対応する3D CAD：カード（角は丸めず、製図の補助線のように、四隅で線が少し突き出る枠）。最大4枚まで横に並ぶ。
+   カードは、見出しと次の見出しの、ちょうど中間に置く（上下の余白を同じ --sec にする） */
+#cad .cadrow { display:flex; align-items:flex-end; justify-content:space-between; gap:40px; margin-top:var(--sec); }
+.cadcards { list-style:none; display:flex; flex-wrap:wrap; gap:40px; margin:0; padding:0; }
+.cadcards li { position:relative; width:300px; padding:40px 28px; background:rgba(255,255,255,.55); }
+.cadcards li::before, .cadcards li::after { content:""; position:absolute; pointer-events:none; }
+.cadcards li::before { inset:0 -14px; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }   /* 上下の線：左右へ14px突き出る */
+.cadcards li::after { inset:-14px 0; border-left:1px solid var(--ink); border-right:1px solid var(--ink); }    /* 左右の線：上下へ14px突き出る */
+.cadcards span { font-family:'Noto Sans JP',sans-serif; font-weight:400; font-size:clamp(20px,1.6vw,26px); letter-spacing:.04em; white-space:nowrap; }
+.btn6.cadgo { flex:none; gap:16px; padding:11px 40px; margin:0; }
+.btn6.cadgo .ar { position:static; width:44px; height:10px; inset:auto; overflow:visible; }
+@media (max-width:820px) { #cad .cadrow { flex-direction:column; align-items:stretch; } .cadcards li { width:auto; } .btn6.cadgo { align-self:flex-end; } }
 .pre > div { border-bottom:0; }   /* 行と行の間に横線を入れない（今後一切使わない） */
 /* 対応する3D CAD：ここではボタンにせず、名前を並べるだけ（最大4つ）。詳しくは一覧ページで、CADごとのボタンから */
-.cadlist { list-style:none; display:flex; flex-wrap:wrap; gap:14px 56px; margin:0; padding:0; }
+/* (old) */ .cadlist { list-style:none; display:flex; flex-wrap:wrap; gap:14px 56px; margin:0; padding:0; }
 .cadlist li { font-family:'Noto Sans JP',sans-serif; font-weight:400; font-size:clamp(22px,1.8vw,28px); letter-spacing:.04em; color:var(--ink); }
 .cadmore { display:flex; justify-content:flex-end; margin-top:48px; }
 .cadmore a { display:inline-flex; align-items:center; gap:14px; color:var(--ink); text-decoration:none; font-size:16px; font-weight:700; letter-spacing:.1em; }
@@ -234,7 +241,7 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
 </head>
 <body class="home">
 <header class="sitehdr" id="sitehdr"></header>
-<script src="common.js?v=20261215b"></script>
+<script src="common.js?v=20261215c"></script>
 <section class="first">
   <div class="bgw"><img src="bg.png" alt=""><div class="sh"></div></div>
   <div class="wrap fh"></div>
@@ -306,24 +313,11 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
   <section class="sec" id="cad">
     <h2><span class="ht">対応する3D CAD</span></h2>
     <div class="cadrow">
-      <ul class="cadlist"><li>ウォークインホーム</li></ul>
-      <p class="cadmore"><a href="cad.html">対応CADの詳細<svg width="44" height="10" viewBox="0 0 44 10" aria-hidden="true"><path d="M0 9H43.5M29.5 3.9L43.2 9" fill="none" stroke="currentColor" stroke-width="1.2" shape-rendering="geometricPrecision"/></svg></a></p>
+      <ul class="cadcards"><li><span>ウォークインホーム</span></li></ul>
+      <a class="btn6 cadgo" href="cad.html"><svg aria-hidden="true"><path class="b" pathLength="100"/><path class="r" pathLength="100"/></svg>対応CADの詳細<svg class="ar" width="44" height="10" viewBox="0 0 44 10" aria-hidden="true"><path d="M0 9H43.5M29.5 3.9L43.2 9" fill="none" stroke="currentColor" stroke-width="1.2" shape-rendering="geometricPrecision"/></svg></a>
     </div>
   </section>
 
-  <section class="sec" id="limits">
-    <h2><span class="ht">注意事項</span></h2>
-    <div class="pre">
-      <div><em>免責</em><p>本ツールは無償で提供しています。出力内容の確認と、利用の判断は、利用者が行うものとします。利用により生じた損害について、作者は責任を負いません。</p></div>
-      <div><em>出力</em><p>出力形式は、Jw_cad図面データ（.jww）です。</p></div>
-      <div><em>読み取り</em><p>画像の読み取りでは、誤判定が生じる場合があります（建具の種別・開き勝手、壁の層構成など）。出力図面は、Jw_cad上で確認・修正のうえ、使用してください。</p></div>
-      <div><em>動作環境</em><p>Windows ／ Python 3.13 ／ Jw_cad</p></div>
-      <div><em>商標</em><p>記載の製品名は各社の商標または登録商標です。本プログラムは各社と関係のない、個人による非公式のツールです。</p></div>
-      <div><em>メーカー部品</em><p>この製品に入っている建具・住設の部品は、各メーカーの公開カタログ・公開CADデータをもとにしています。各メーカーとは、提携・推奨の関係にありません。メーカー名・商品名は各社の商標です。部品は設計・作図の補助のためのものです。実際の寸法・仕様は、必ず各メーカーの最新のカタログで確認してください。</p></div>
-      <div><em>お問い合わせ</em><p><a class="ilink" href="https://docs.google.com/forms/d/e/1FAIpQLScrF5FWi94aUM_feOngUAW4ghHIeOhbyCMBfNy5qKPG-aV4UQ/viewform" target="_blank" rel="noopener">問い合わせフォーム</a>から受け付けます。</p></div>
-    </div>
-    <div class="getbtn" id="get"><a class="btn6" href="jw-auto-draw.zip" download="jw-auto-draw.zip" data-setup="setup.html"><svg aria-hidden="true"><path class="b" pathLength="100"/><path class="r" pathLength="100"/></svg>ダウンロード</a><p class="upd">更新 2026.12.10</p></div>
-  </section>
 
 
   <!-- 広告の置き場所（見出し「作図環境を整える」）：リンクが届いたら、下の3つの箱の中身（.adbox の中）に、広告のタグ（リンク）を貼る。使わない箱は、箱ごと消す -->
@@ -368,74 +362,6 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
       el.animate([{strokeDashoffset:0},{strokeDashoffset:-L}],{duration:1100,delay:i*18,easing:"cubic-bezier(.6,0,.4,1)",fill:"forwards"});
     });
   }, (els.length*0.018+1.8)*1000);
-})();
-</script>
-<script>
-/* 入手ボタン：左下から時計回りに、彗星のような光が飛ぶ（先頭が太く濃く、後ろへ細く薄く消える）。乗せると先頭は進み、後ろに線が残って黒い枠になる。離すと後ろから時計回りに消える */
-(function(){
-  var V=300, LEN=18, N=36, PAUSE=1800, OUT=1.6, NS="http://www.w3.org/2000/svg";
-  var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  document.querySelectorAll(".btn6").forEach(function(btn){
-    var svg=btn.querySelector("svg"), pb=svg.querySelector(".b"), pr=svg.querySelector(".r");
-    var sl=[]; for(var i=0;i<N;i++){ var p=document.createElementNS(NS,"path"); p.setAttribute("class","s"); p.setAttribute("pathLength","100"); p.style.strokeDasharray="0 1000"; svg.appendChild(p); sl.push(p); }
-    function shape(){
-      var q=svg.getBoundingClientRect(), w=q.width, hh=q.height;   /* 枠は、描く先の SVG の実寸に合わせる（ボタンの外寸＋14 だと、右と下が約2pxずれる） */
-      var d="M0.5 "+(hh-0.5)+" L0.5 0.5 L"+(w-0.5)+" 0.5 L"+(w-0.5)+" "+(hh-0.5)+" Z";
-      pb.setAttribute("d",d); pr.setAttribute("d",d); sl.forEach(function(p){p.setAttribute("d",d);});
-    }
-    shape(); if(window.ResizeObserver) new ResizeObserver(shape).observe(btn);
-    function dash(el,a,len){
-      if(len<=0.02){ el.style.strokeDasharray="0 1000"; return; }
-      if(len>=99.9){ el.style.strokeDasharray="none"; return; }
-      el.style.strokeDasharray=len+" "+(100-len); el.style.strokeDashoffset=-(((a%100)+100)%100);
-    }
-    function comet(hd,lo,fade,wrap){   /* 先頭 hd、長さ LEN の彗星。lo：これより手前は描かない。fade：後ろへ薄くするか */
-      for(var i=0;i<N;i++){
-        var a=hd-LEN+i*LEN/N, b=a+LEN/N, el=sl[i];
-        if(a<lo) a=lo; if(!wrap&&b>100) b=100;
-        var t=(i+1)/N;
-        el.style.opacity=fade?Math.pow(t,1.8):1; el.style.strokeWidth=(0.45+1.15*t).toFixed(2);
-        dash(el,a,b-a);
-      }
-    }
-    function spd(hd){ var p=Math.min(Math.max(hd,0)/(100+LEN),1); return 0.103+0.897*Math.exp(-5*p); }   /* バドミントンの羽のように、出た瞬間は速く、すぐ強く減衰して、最後はゆっくり */
-    function hideComet(){ sl.forEach(function(el){ el.style.strokeDasharray="0 1000"; }); }
-    var st="idle", head=0, tail=0, a0=0, t0=performance.now(), wait=900, hover=false;
-    function tick(now){
-      var dt=Math.min((now-t0)/1000,0.05); t0=now;
-      if(rm){ hideComet(); dash(pr,0,hover?100:0); requestAnimationFrame(tick); return; }
-      if(st==="idle"){
-        dash(pr,0,0);
-        if(wait>0){ wait-=dt*1000; hideComet(); }
-        else{
-          head+=V*spd(head)*dt; comet(head,0,true,false);
-          if(head-LEN>=100){ head=0; wait=PAUSE; hideComet(); }
-        }
-      } else if(st==="grow"){
-        head+=V*spd(head)*dt; if(head>a0+100) head=a0+100;
-        dash(pr,a0,Math.max(head-LEN,0)-0); pr.style.strokeWidth="1.2";
-        comet(head,a0,false,true);
-        if(head>=a0+100){ hideComet(); dash(pr,0,100); }
-      } else if(st==="out"){
-        hideComet(); pr.style.strokeWidth="1.2";
-        tail+=V*OUT*dt; if(tail>=head){ st="idle"; head=0; wait=PAUSE*0.4; dash(pr,0,0); }
-        else dash(pr,tail,head-tail);
-      }
-      requestAnimationFrame(tick);
-    }
-    btn.addEventListener("pointerenter",function(){
-      hover=true;
-      if(st==="idle"){
-        if(wait>0||head<=0){ a0=0; head=0; } else { a0=Math.max(head-LEN,0); if(head>100) head=100; }
-        st="grow";
-      } else if(st==="out"){ a0=tail; st="grow"; }
-    });
-    btn.addEventListener("pointerleave",function(){
-      hover=false;
-      if(st==="grow"){ tail=a0; st="out"; }
-    });
-    requestAnimationFrame(function(n){ t0=n; requestAnimationFrame(tick); });
-  });
 })();
 </script>
 <script>

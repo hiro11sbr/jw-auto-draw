@@ -30,7 +30,7 @@
     fw.appendChild(p);
     var q = document.createElement("p");   /* ナビから外したページへの入口 */
     q.className = "fnav";
-    q.innerHTML = '<a href="story.html">開発の経緯</a>';
+    q.innerHTML = '<a href="story.html">開発の経緯</a>　<a href="https://docs.google.com/forms/d/e/1FAIpQLScrF5FWi94aUM_feOngUAW4ghHIeOhbyCMBfNy5qKPG-aV4UQ/viewform" target="_blank" rel="noopener">お問い合わせ</a>';
     fw.insertBefore(q, p);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addSns); else addSns();
@@ -62,3 +62,75 @@
     upd();
   }
 })();
+
+/* 白いボタン（.btn6）の枠の動き（トップと対応CAD一覧で共通） */
+function initBtn6(){
+/* 入手ボタン：左下から時計回りに、彗星のような光が飛ぶ（先頭が太く濃く、後ろへ細く薄く消える）。乗せると先頭は進み、後ろに線が残って黒い枠になる。離すと後ろから時計回りに消える */
+(function(){
+  var V=300, LEN=18, N=36, PAUSE=1800, OUT=1.6, NS="http://www.w3.org/2000/svg";
+  var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  document.querySelectorAll(".btn6").forEach(function(btn){
+    var svg=btn.querySelector("svg"), pb=svg.querySelector(".b"), pr=svg.querySelector(".r");
+    var sl=[]; for(var i=0;i<N;i++){ var p=document.createElementNS(NS,"path"); p.setAttribute("class","s"); p.setAttribute("pathLength","100"); p.style.strokeDasharray="0 1000"; svg.appendChild(p); sl.push(p); }
+    function shape(){
+      var q=svg.getBoundingClientRect(), w=q.width, hh=q.height;   /* 枠は、描く先の SVG の実寸に合わせる（ボタンの外寸＋14 だと、右と下が約2pxずれる） */
+      var d="M0.5 "+(hh-0.5)+" L0.5 0.5 L"+(w-0.5)+" 0.5 L"+(w-0.5)+" "+(hh-0.5)+" Z";
+      pb.setAttribute("d",d); pr.setAttribute("d",d); sl.forEach(function(p){p.setAttribute("d",d);});
+    }
+    shape(); if(window.ResizeObserver) new ResizeObserver(shape).observe(btn);
+    function dash(el,a,len){
+      if(len<=0.02){ el.style.strokeDasharray="0 1000"; return; }
+      if(len>=99.9){ el.style.strokeDasharray="none"; return; }
+      el.style.strokeDasharray=len+" "+(100-len); el.style.strokeDashoffset=-(((a%100)+100)%100);
+    }
+    function comet(hd,lo,fade,wrap){   /* 先頭 hd、長さ LEN の彗星。lo：これより手前は描かない。fade：後ろへ薄くするか */
+      for(var i=0;i<N;i++){
+        var a=hd-LEN+i*LEN/N, b=a+LEN/N, el=sl[i];
+        if(a<lo) a=lo; if(!wrap&&b>100) b=100;
+        var t=(i+1)/N;
+        el.style.opacity=fade?Math.pow(t,1.8):1; el.style.strokeWidth=(0.45+1.15*t).toFixed(2);
+        dash(el,a,b-a);
+      }
+    }
+    function spd(hd){ var p=Math.min(Math.max(hd,0)/(100+LEN),1); return 0.103+0.897*Math.exp(-5*p); }   /* バドミントンの羽のように、出た瞬間は速く、すぐ強く減衰して、最後はゆっくり */
+    function hideComet(){ sl.forEach(function(el){ el.style.strokeDasharray="0 1000"; }); }
+    var st="idle", head=0, tail=0, a0=0, t0=performance.now(), wait=900, hover=false;
+    function tick(now){
+      var dt=Math.min((now-t0)/1000,0.05); t0=now;
+      if(rm){ hideComet(); dash(pr,0,hover?100:0); requestAnimationFrame(tick); return; }
+      if(st==="idle"){
+        dash(pr,0,0);
+        if(wait>0){ wait-=dt*1000; hideComet(); }
+        else{
+          head+=V*spd(head)*dt; comet(head,0,true,false);
+          if(head-LEN>=100){ head=0; wait=PAUSE; hideComet(); }
+        }
+      } else if(st==="grow"){
+        head+=V*spd(head)*dt; if(head>a0+100) head=a0+100;
+        dash(pr,a0,Math.max(head-LEN,0)-0); pr.style.strokeWidth="1.2";
+        comet(head,a0,false,true);
+        if(head>=a0+100){ hideComet(); dash(pr,0,100); }
+      } else if(st==="out"){
+        hideComet(); pr.style.strokeWidth="1.2";
+        tail+=V*OUT*dt; if(tail>=head){ st="idle"; head=0; wait=PAUSE*0.4; dash(pr,0,0); }
+        else dash(pr,tail,head-tail);
+      }
+      requestAnimationFrame(tick);
+    }
+    btn.addEventListener("pointerenter",function(){
+      hover=true;
+      if(st==="idle"){
+        if(wait>0||head<=0){ a0=0; head=0; } else { a0=Math.max(head-LEN,0); if(head>100) head=100; }
+        st="grow";
+      } else if(st==="out"){ a0=tail; st="grow"; }
+    });
+    btn.addEventListener("pointerleave",function(){
+      hover=false;
+      if(st==="grow"){ tail=a0; st="out"; }
+    });
+    requestAnimationFrame(function(n){ t0=n; requestAnimationFrame(tick); });
+  });
+})();
+
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initBtn6); else initBtn6();
