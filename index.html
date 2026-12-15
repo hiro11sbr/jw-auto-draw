@@ -125,6 +125,8 @@ main { position:relative; }
 .cads .more svg { overflow:visible; }
 .getbtn { display:flex; justify-content:center; margin-top:72px; }
 .getbtn .btn6 { margin:0 8px; white-space:nowrap; }
+.getbtn { flex-direction:column; align-items:center; }
+.getbtn .upd { margin-top:14px; font:400 12px/1 var(--mono); letter-spacing:.2em; color:var(--mu); }
 
 /* 入手ボタン（彗星の枠は下の script が動かす） */
 .btn6 { position:relative; display:inline-flex; align-items:center; margin:12px 8px 0; padding:11px 84px; background:#fff; color:var(--ink); border:1px solid var(--ink); text-decoration:none; font-weight:700; letter-spacing:.14em; }
@@ -296,7 +298,7 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
       <div><em>メーカー部品</em><p>この製品に入っている建具・住設の部品は、各メーカーの公開カタログ・公開CADデータをもとにしています。各メーカーとは、提携・推奨の関係にありません。メーカー名・商品名は各社の商標です。部品は設計・作図の補助のためのものです。実際の寸法・仕様は、必ず各メーカーの最新のカタログで確認してください。</p></div>
       <div><em>お問い合わせ</em><p><a class="ilink" href="https://docs.google.com/forms/d/e/1FAIpQLScrF5FWi94aUM_feOngUAW4ghHIeOhbyCMBfNy5qKPG-aV4UQ/viewform" target="_blank" rel="noopener">問い合わせフォーム</a>から受け付けます。</p></div>
     </div>
-    <div class="getbtn" id="get"><a class="btn6" href="jw-auto-draw.zip" download="jw-auto-draw.zip" data-setup="setup.html"><svg aria-hidden="true"><path class="b" pathLength="100"/><path class="r" pathLength="100"/></svg>ダウンロード</a></div>
+    <div class="getbtn" id="get"><a class="btn6" href="jw-auto-draw.zip" download="jw-auto-draw.zip" data-setup="setup.html"><svg aria-hidden="true"><path class="b" pathLength="100"/><path class="r" pathLength="100"/></svg>ダウンロード</a><p class="upd">更新 2026.12.10</p></div>
   </section>
 
 
