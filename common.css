@@ -84,3 +84,6 @@ footer .fnav a { color:var(--ink); }
 .btn6 .b { fill:none; stroke:rgba(21,24,27,.28); stroke-width:1; }
 .btn6 .r { fill:none; stroke:var(--ink); stroke-width:2.5; stroke-linecap:butt; stroke-dasharray:0 1000; }
 .btn6 .s { fill:none; stroke:var(--ink); stroke-linecap:butt; stroke-dasharray:0 1000; }
+
+/* ボタンの文字は、最小サイズの決まりの例外（元の大きさのまま） */
+.btn6 { font-size:16px; }

@@ -84,3 +84,19 @@ figure.ph figcaption { margin-top:10px; font-size:12.5px; color:var(--mu); lette
 .getbtn .btn6 { margin:0 8px; white-space:nowrap; }
 .getbtn .upd { margin-top:14px; font:400 12px/1 var(--mono); letter-spacing:.2em; color:var(--mu); }
 @media (max-width:760px) { .getbtn .btn6 { padding:11px 56px; } }
+
+/* 表：行ごとに白い面にして、すき間で区切る（横線は使わない） */
+.rows { display:grid; gap:8px; }
+.rows > div { background:#fff; padding:20px 28px; }
+table { border-collapse:separate; border-spacing:0 8px; }
+th, td { background:#fff; padding:20px 28px; }
+th + td { padding-left:0; }
+@media (max-width:760px) { .rows > div { padding:16px 18px; } th, td { padding:14px 18px; } th + td { padding-left:18px; padding-top:0; } }
+
+/* 文字の最小サイズ＝トップの小見出しの下の本文（22px）。2026-12-15 ユーザー決定。
+   例外：ヘッダー・フッター・小さな印（更新日）・ボタン */
+body { font-size:22px; }
+.sub, .rows em, .rows small, .tags span, table, th, .note, .pair figcaption, figure.pic figcaption, figure.ph .box, figure.ph figcaption, .lead { font-size:22px; }
+.backtop { font-size:22px; }
+.next em, .next b { font-size:22px; }
+.cadbtn { font-size:22px; }
