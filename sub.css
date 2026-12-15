@@ -148,8 +148,8 @@ tr:nth-child(odd) > th, tr:nth-child(odd) > td { background:rgba(21,24,27,.05); 
   .flow p { font-size:15px; }
   .flow p small { font-size:13px; }
   body { line-height:1.75; }   /* 部品・行間もまとめて縮める */
-  .top { padding:36px 0 40px; }
-  .top h1 { font-size:24px; }
+  .top { padding:18px 0 20px; }   /* タイトルの帯を薄く */
+  .top h1 { font-size:22px; margin-top:0; }
   section { padding-top:52px; }
   .flow li { padding-bottom:26px; }
   .flow p { line-height:1.75; }
@@ -165,4 +165,10 @@ tr:nth-child(odd) > th, tr:nth-child(odd) > td { background:rgba(21,24,27,.05); 
   .rows, table { margin-left:-16px; margin-right:-16px; width:calc(100% + 32px); }
   .rows > div { padding:12px 16px; gap:2px; }
   .rows p, td { line-height:1.75; }
+}
+/* スマホの表：行間を詰める（2026-12-15） */
+@media (max-width:760px) {
+  .rows p, td, th, #limits .rows p, .flow p { line-height:1.55; }
+  .rows > div, #limits .rows > div { padding-top:10px; padding-bottom:10px; }
+  .rows p + p { margin-top:2px; }
 }
