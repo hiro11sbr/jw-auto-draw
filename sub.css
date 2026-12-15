@@ -147,6 +147,12 @@ tr:nth-child(odd) > th, tr:nth-child(odd) > td { background:rgba(21,24,27,.05); 
   .flow b { font-size:18px; }
   .flow p { font-size:15px; }
   .flow p small { font-size:13px; }
+  body { line-height:1.75; }   /* 部品・行間もまとめて縮める */
+  .top { padding:36px 0 40px; }
+  .top h1 { font-size:24px; }
+  section { padding-top:52px; }
+  .flow li { padding-bottom:26px; }
+  .flow p { line-height:1.75; }
   #limits .rows { margin:0 -16px; gap:6px; }   /* 注意事項：横幅を使って、縦を短く */
   #limits .rows > div { padding:14px 16px; gap:2px; }
   #limits .rows p { line-height:1.75; }
