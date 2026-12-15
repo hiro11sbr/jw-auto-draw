@@ -207,3 +207,6 @@ figure.ph .box { border-color:rgba(232,234,237,.45); }
   .cadbtns .btn6.cadgo { display:block; width:calc(100% - 20px); padding:18px 20px 29px; font-size:15px; white-space:nowrap; }   /* 前のボタンより、幅20・高さ5小さく */
   .cadbtns .btn6.cadgo .ar { position:absolute; inset:auto 14px 10px auto; width:36px; }
 }
+
+/* ページの題名：単語の途中で改行しない（iPhone は文節の改行に対応しないため、改行できる所を <wbr> で示す）（2026-12-16） */
+.top h1 { word-break:keep-all; overflow-wrap:anywhere; text-wrap:wrap; }
