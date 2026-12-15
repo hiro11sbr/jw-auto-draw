@@ -5,12 +5,13 @@
      「対応CAD」の行き先は、特定の1製品ではなく、トップの「対応する3D CAD」（一覧）。
      各CADの詳細ページは cad-〇〇.html という名前にして、この一覧の「子」として扱う（増えても、ナビはこのまま）。 */
   var NAV = [
-    ["index.html", "トップ", function (c) { return c === "index"; }],
     ["cad.html", "対応CAD", function (c) { return c === "cad" || c.indexOf("cad-") === 0; }],
     ["howto.html", "使い方", function (c) { return c === "howto"; }],
-    ["faq.html", "FAQ", function (c) { return c === "faq"; }],
-    ["story.html", "開発の経緯", function (c) { return c === "story"; }]
+    ["setup.html", "準備", function (c) { return c === "setup"; }],
+    ["faq.html", "よくある質問", function (c) { return c === "faq"; }]
   ];
+  /* ナビ右端のダウンロード（PC の幅だけ表示。スマホでは使えないため出さない） */
+  var DL = '<a class="navdl" href="jw-auto-draw.zip" download="jw-auto-draw.zip" data-setup="setup.html">ダウンロード</a>';
   var LOGO = '<img class="logoimg" src="logo.png" alt="Jw-AUTO DRAW">';
   /* フッターの SNS リンク（全ページ共通）。リンク先を変えるときは、ここだけを直す */
   /* 各項目：［リンク先, 名前（読み上げ・ホバー用）, ロゴ（1色。色は文字と同じ）］ */
@@ -27,8 +28,19 @@
       return '<a href="' + s[0] + '" target="_blank" rel="noopener" aria-label="' + s[1] + '" title="' + s[1] + '">' + s[2] + "<span>" + s[1].split(" ")[1] + "</span></a>";
     }).join("");
     fw.appendChild(p);
+    var q = document.createElement("p");   /* ナビから外したページへの入口 */
+    q.className = "fnav";
+    q.innerHTML = '<a href="story.html">開発の経緯</a>';
+    fw.insertBefore(q, p);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addSns); else addSns();
+  /* ダウンロードボタン（全ページ共通）：zip の取得を始め、回数を記録し、そのまま準備ページへ移る */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-setup]");
+    if (!a) return;
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "download", title: "ダウンロード", event: true }); } catch (x) {}
+    setTimeout(function () { location.href = a.getAttribute("data-setup"); }, 900);
+  });
   /* 編集用の表示：アドレスの末尾に ?edit を付けたときだけ、画像を入れる枠（figure.ph）が見える。公開の表示では隠れている */
   if (/[?&]edit(=|&|$)/.test(location.search)) document.documentElement.classList.add("edit");
   var host = document.getElementById("sitehdr");
@@ -38,7 +50,7 @@
   var links = NAV.map(function (n) {
     return '<a href="' + n[0] + '"' + (n[2](cur) ? ' aria-current="page"' : "") + ">" + n[1] + "</a>";
   }).join("");
-  host.innerHTML = '<div class="wrap"><a class="logo" href="index.html" aria-label="Jw-AUTO DRAW（トップへ）">' + LOGO + '</a><nav aria-label="サイト内の移動">' + links + "</nav></div>";
+  host.innerHTML = '<div class="wrap"><a class="logo" href="index.html" aria-label="Jw-AUTO DRAW（トップへ）">' + LOGO + '</a><nav aria-label="サイト内の移動">' + links + DL + "</nav></div>";
   if (document.body.classList.contains("home")) {
     var on = false;
     function upd() {

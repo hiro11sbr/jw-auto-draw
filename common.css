@@ -64,3 +64,11 @@ body > footer .sns a:hover { color:#9fb3ff; }
 /* 日本語の折り返し：文節の切れ目で改行し、最後の行に1〜2文字だけ残さない */
 p, h1, h2, h3, li, dd, td, figcaption { word-break:auto-phrase; line-break:strict; text-wrap:pretty; }
 h1, h2, h3 { text-wrap:balance; }
+
+/* ナビ右端のダウンロード：細い枠のボタン。スマホ幅では出さない */
+.sitehdr nav { align-items:center; }
+.sitehdr nav a.navdl { margin-left:8px; padding:7px 18px; border:1px solid rgba(242,242,242,.7); color:#f2f2f2; letter-spacing:.14em; }
+.sitehdr nav a.navdl:hover { background:#f2f2f2; color:#0b0d11; }
+@media (max-width:760px) { .sitehdr nav a.navdl { display:none; } }
+footer .fnav { margin-top:6px; }
+footer .fnav a { color:var(--ink); }
