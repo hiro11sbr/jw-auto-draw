@@ -164,3 +164,7 @@ body > footer .fcopy { margin-top:40px; }
 /* 「対応CADの詳細」型のボタン（トップと対応CAD一覧で共通） */
 .btn6.cadgo { flex:none; gap:16px; padding:11px 40px; margin:0; }
 .btn6.cadgo .ar { position:static; width:44px; height:18px; inset:auto; overflow:visible; }
+
+/* フッターの Threads：丸く塗った背景を付けて、やや大きく（2026-12-16） */
+body > footer .sns svg { width:32px; height:32px; padding:7px; border-radius:50%; background:#e8eaed; color:#16191e; }
+body > footer .sns a { gap:12px; }

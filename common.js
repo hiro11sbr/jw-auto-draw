@@ -14,7 +14,7 @@
   /* ダウンロードはヘッダーだけに置く（2026-12-15）。見た目は JW AUTO DRAW の画面のボタン（細い白線の枠・光の帯が左から右へ流れる・触ると枠を引き直す・押すと白く塗る）をまねる。
      「更新」の日付は、配布の zip を差し替えたら、ここも書き換える */
   var DL = '<span class="navdlw"><a class="navdl act" href="jw-auto-draw.zip" download="jw-auto-draw.zip" data-setup="setup.html"><svg class="f" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" pathLength="100"/></svg><span class="sw"></span><span class="fill"></span><span class="lb">ダウンロード</span></a><span class="upd">更新 2026.12.10</span></span>';
-  var LOGO = '<img class="logoimg" src="logo.svg" alt="Jw-AUTO DRAW">';
+  var LOGO = '<img class="logoimg" src="logo.svg?v=2" alt="Jw-AUTO DRAW">';
   /* フッターの SNS リンク（全ページ共通）。リンク先を変えるときは、ここだけを直す */
   /* 各項目：［リンク先, 名前（読み上げ・ホバー用）, ロゴ（1色。色は文字と同じ）］ */
   var SNS = [
