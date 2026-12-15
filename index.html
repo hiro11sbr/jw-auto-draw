@@ -88,12 +88,12 @@ main { position:relative; }
 .sec h2 { font-weight:400; letter-spacing:.12em; font-size:clamp(34px,3.8vw,64px); line-height:1.4; margin-bottom:8px; }
 /* できること：大きな見出し＋大きな図を、左右入れ替えで3段。図は淡い青灰色の面の上に浮かせる */
 :root { --tint:#fbfbfb; }
-.feats { display:grid; gap:clamp(140px,13vw,280px); margin-top:calc(var(--head) + 24px); }
+.feats { display:grid; gap:clamp(140px,13vw,280px); margin-top:calc(var(--head) + 174px); }
 .feat > * { min-width:0; }
 .feat { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:72px; align-items:center; }
 .feat.rev { grid-template-columns:minmax(0,7fr) minmax(0,5fr); }
 .feat.rev .fv { order:-1; }
-.feat h3 { font-size:clamp(26px,2.2vw,38px); font-weight:400; line-height:1.35; letter-spacing:.1em; margin-bottom:22px; }
+.feat h3 { font-size:clamp(26px,2.2vw,38px); font-weight:400; line-height:1.35; letter-spacing:.04em; margin-bottom:22px; }
 .feat p { font-size:16px; line-height:2; color:#1f2326; max-width:36em; text-wrap:pretty; }
 .fv { min-width:0; overflow:hidden; display:grid; place-items:center; padding:0; }
 .fv img { box-shadow:none; }
@@ -201,7 +201,7 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
 
 /* 見出し：画面の左端から 2/3 まで黒い帯を伸ばし、文字を白抜きにする。帯の右端は鋭い台形に切り（下が長い）、細くなる3本の帯で途切れさせ、下の縁だけ細線で延ばす（ロゴの補助線と同じ考え方）。
    文字の下端と帯の下端をそろえる（.ht を .325em 下げる）。帯の長さは全見出しで同じ。見出しの下の横線は使わない */
-.sec h2 { font-size:clamp(26px,2.3vw,40px); font-weight:400; line-height:1.5; letter-spacing:.1em; color:#f2f2f2; margin-bottom:0; white-space:nowrap; --bandend:66.667vw; }
+.sec h2 { font-size:clamp(26px,2.3vw,40px); font-weight:400; line-height:1.5; letter-spacing:.05em; color:#f2f2f2; margin-bottom:0; white-space:nowrap; --bandend:66.667vw; }
 .sec h2::before { inset:0 auto 0 calc(50% - 50vw); width:var(--bandend); background:#15181b; opacity:1; filter:none; z-index:0; }
 .sec h2::after { content:""; position:absolute; top:-.35em; left:calc(50% - 50vw + var(--bandend) - 1px); width:5.15em; height:2.2em; background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='206'%20height='88'%20viewBox='0%200%20206%2088'%3E%3Cpolygon%20fill='%2315181b'%20points='0,14%2014,14%2090,74%200,74'/%3E%3Cpolygon%20fill='%2315181b'%20points='22,14%2042,14%20118,74%2098,74'/%3E%3Cpolygon%20fill='%2315181b'%20points='50,14%2063,14%20139,74%20126,74'/%3E%3Cpolygon%20fill='%2315181b'%20points='71,14%2078,14%20154,74%20147,74'/%3E%3Cline%20stroke='%2315181b'%20stroke-width='1'%20x1='0'%20y1='73.5'%20x2='200'%20y2='73.5'/%3E%3C/svg%3E") no-repeat 0 0/auto 100%; pointer-events:none; }
 .sec h2 .ht { position:relative; top:.325em; }
