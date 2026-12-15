@@ -65,7 +65,7 @@ figure.ph .box { aspect-ratio:16/9; display:grid; place-items:center; border:1px
 figure.ph figcaption { margin-top:10px; font-size:12.5px; color:var(--mu); letter-spacing:.06em; }
 
 /* 対応CAD一覧：CADごとのボタン（白いボタンと見分けるため、黒地に白文字）。行の間に横線は入れない */
-.cadbtns { display:flex; flex-direction:column; align-items:flex-start; gap:16px; margin-top:40px; }
+.cadbtns { display:flex; flex-direction:column; align-items:flex-start; gap:16px; margin:40px 0 72px; }
 .cadbtn { display:inline-flex; align-items:center; justify-content:space-between; gap:40px; min-width:min(420px,100%); padding:18px 28px; background:#15181b; color:#f2f2f2; border:1px solid #15181b; text-decoration:none; font-family:'Noto Sans JP',sans-serif; font-weight:400; font-size:20px; letter-spacing:.06em; }
 .cadbtn svg { flex:none; width:44px; height:10px; overflow:visible; }
 .cadbtn:hover { background:#f2f2f2; color:#15181b; }
