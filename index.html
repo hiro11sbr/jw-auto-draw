@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Jw-AUTO DRAW｜間取りをJw_cadに変換する">
 <meta name="twitter:description" content="間取り図を読み取り、Jw_cadの平面詳細図を生成する無償のプログラム">
 <meta name="twitter:image" content="https://hiro11sbr.github.io/jw-auto-draw/ogp.jpg">
-<link rel="stylesheet" href="common.css?v=20261215s">
+<link rel="stylesheet" href="common.css?v=20261215t">
 <style>
 /* ===== 基本 ===== */
 :root { --sans:'Noto Sans JP',-apple-system,BlinkMacSystemFont,"Helvetica Neue","游ゴシック Medium","Yu Gothic Medium",游ゴシック体,YuGothic,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif; --mono:var(--sans); --paper:#e9e9e9; --ink:#15181b; --mu:#3d4145; --ln:rgba(21,24,27,.24); --accent:#13254d; }
@@ -150,6 +150,10 @@ main { position:relative; }
 .adcard .adbtn { display:block; margin:auto 12px 12px; text-align:center; background:var(--accent); color:#fff; font-size:13px; letter-spacing:.08em; padding:10px 8px; }
 .adcard:hover .adbtn { opacity:.85; }
 @media (max-width:640px) { .adgrid { grid-template-columns:1fr; } }
+/* 広告の商品カード：縁なし。ボタンはサイトの黒（ヘッダーと同じ）に白い字、触ると左から白く塗る */
+.adcard { border:0 !important; }
+.adcard .adbtn { background:linear-gradient(#fff,#fff) no-repeat 0 0/0% 100%, #0b0d11; color:#fff; font-weight:500; letter-spacing:.14em; transition:background-size .4s cubic-bezier(.2,.7,.2,1), color .3s, box-shadow .3s; }
+.adcard:hover .adbtn { opacity:1; background-size:100% 100%; color:#0b0d11; box-shadow:inset 0 0 0 1px #0b0d11; }
 /* 広告欄：細い罫線と、箱ごとの「広告」の札はやめる（2026-12-15 ユーザー）。「広告」の表示は見出しの横の1つだけ */
 .adgrid { border:0 !important; gap:24px; }
 .adbox { border:0 !important; padding:14px 10px; }
@@ -269,7 +273,7 @@ body { font-size:22px; }
 </head>
 <body class="home">
 <header class="sitehdr" id="sitehdr"></header>
-<script src="common.js?v=20261215s"></script>
+<script src="common.js?v=20261215t"></script>
 <section class="first">
   <div class="bgw"><img src="bg.png" alt=""><div class="sh"></div></div>
   <div class="wrap fh"></div>
@@ -388,7 +392,7 @@ body { font-size:22px; }
       el.style.animation="none"; el.style.strokeDasharray=L; el.style.strokeDashoffset=0;
       el.animate([{strokeDashoffset:0},{strokeDashoffset:-L}],{duration:1100,delay:i*18,easing:"cubic-bezier(.6,0,.4,1)",fill:"forwards"});
     });
-  }, (els.length*0.018+1.8)*1000);
+  }, (els.length*0.018+1.3)*1000);   /* 2026-12-15：0.5秒早めた */
 })();
 </script>
 <script>

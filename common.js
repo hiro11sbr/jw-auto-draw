@@ -52,7 +52,16 @@
   var links = NAV.map(function (n) {
     return '<a href="' + n[0] + '"' + (n[2](cur) ? ' aria-current="page"' : "") + ">" + n[1] + "</a>";
   }).join("");
-  host.innerHTML = '<div class="wrap"><a class="logo" href="index.html" aria-label="Jw-AUTO DRAW（トップへ）">' + LOGO + '</a><nav aria-label="サイト内の移動">' + links + DL + "</nav></div>";
+  host.innerHTML = '<div class="wrap"><a class="logo" href="index.html" aria-label="Jw-AUTO DRAW（トップへ）">' + LOGO + '</a><nav aria-label="サイト内の移動">' + links + DL + "</nav></div>"
+  /* スマホ：ナビは並べず、右上のメニューボタンで開く（2026-12-15） */
+  var mb = document.createElement("button");
+  mb.className = "menubtn"; mb.type = "button"; mb.setAttribute("aria-label", "メニュー"); mb.setAttribute("aria-expanded", "false");
+  mb.innerHTML = "<span></span><span></span>";
+  host.querySelector(".wrap").appendChild(mb);
+  mb.addEventListener("click", function () {
+    var o = host.classList.toggle("open");
+    mb.setAttribute("aria-expanded", o ? "true" : "false");
+  });
   if (document.body.classList.contains("home")) {
     var on = false;
     function upd() {
