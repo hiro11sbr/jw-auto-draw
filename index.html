@@ -199,19 +199,18 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
   .adgrid { grid-template-columns:1fr; }
 }
 
-/* 見出し：画面の左端から 2/3 まで黒い帯を伸ばし、文字を白抜きにする。帯の右端は台形に切り、細くなる3本の帯で途切れさせ、下の縁だけ細線で延ばす（ロゴの補助線と同じ考え方）。
-   文字の下端と帯の下端をそろえる（.ht を .325em 下げる）。見出しの下の横線は使わない */
-.sec h2 { font-size:clamp(26px,2.3vw,40px); font-weight:400; line-height:1.5; letter-spacing:.16em; color:#f2f2f2; margin-bottom:0; white-space:nowrap; }
-.sec h2::before { inset:0 auto 0 calc(50% - 50vw); width:66.667vw; background:#15181b; opacity:1; filter:none; z-index:0; }
-.sec h2::after { content:""; position:absolute; top:-.35em; left:calc(50% - 50vw + 66.667vw); width:5em; height:2.2em; background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='88'%20viewBox='0%200%20200%2088'%3E%3Cpolygon%20fill='%2315181b'%20points='0,14%2014,14%2038,74%200,74'/%3E%3Cpolygon%20fill='%2315181b'%20points='22,14%2042,14%2066,74%2046,74'/%3E%3Cpolygon%20fill='%2315181b'%20points='50,14%2063,14%2087,74%2074,74'/%3E%3Cpolygon%20fill='%2315181b'%20points='71,14%2078,14%20102,74%2095,74'/%3E%3Cline%20stroke='%2315181b'%20stroke-width='1'%20x1='0'%20y1='73.5'%20x2='190'%20y2='73.5'/%3E%3C/svg%3E") no-repeat 0 0/auto 100%; pointer-events:none; }
+/* 見出し：画面の左端から 2/3 まで黒い帯を伸ばし、文字を白抜きにする。帯の右端は鋭い台形に切り（下が長い）、細くなる3本の帯で途切れさせ、下の縁だけ細線で延ばす（ロゴの補助線と同じ考え方）。
+   文字の下端と帯の下端をそろえる（.ht を .325em 下げる）。帯の長さは全見出しで同じ。見出しの下の横線は使わない */
+.sec h2 { font-size:clamp(26px,2.3vw,40px); font-weight:400; line-height:1.5; letter-spacing:.1em; color:#f2f2f2; margin-bottom:0; white-space:nowrap; --bandend:66.667vw; }
+.sec h2::before { inset:0 auto 0 calc(50% - 50vw); width:var(--bandend); background:#15181b; opacity:1; filter:none; z-index:0; }
+.sec h2::after { content:""; position:absolute; top:-.35em; left:calc(50% - 50vw + var(--bandend) - 1px); width:5.15em; height:2.2em; background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='206'%20height='88'%20viewBox='0%200%20206%2088'%3E%3Cpolygon%20fill='%2315181b'%20points='0,14%2014,14%2090,74%200,74'/%3E%3Cpolygon%20fill='%2315181b'%20points='22,14%2042,14%20118,74%2098,74'/%3E%3Cpolygon%20fill='%2315181b'%20points='50,14%2063,14%20139,74%20126,74'/%3E%3Cpolygon%20fill='%2315181b'%20points='71,14%2078,14%20154,74%20147,74'/%3E%3Cline%20stroke='%2315181b'%20stroke-width='1'%20x1='0'%20y1='73.5'%20x2='200'%20y2='73.5'/%3E%3C/svg%3E") no-repeat 0 0/auto 100%; pointer-events:none; }
 .sec h2 .ht { position:relative; top:.325em; }
 .sec h2 .adtag { position:relative; color:#f2f2f2; border-color:rgba(242,242,242,.7); }
 .cads, .pre { border-top:0; }
 .adgrid { border-top-color:var(--ln); }
+/* スマホ：帯の終わりを「画面幅－端の飾り」にそろえる（一番長い見出しが収まる文字の大きさにする） */
 @media (max-width:820px) {
-  .sec h2 { width:fit-content; font-size:20px; letter-spacing:.12em; padding-right:.4em; text-wrap:nowrap; }
-  .sec h2::before { left:-100vw; width:calc(100vw + 100%); }
-  .sec h2::after { left:100%; }
+  .sec h2 { font-size:17px; --bandend:calc(100vw - 5.15em); }
 }
 </style>
 <script>document.addEventListener("DOMContentLoaded",function(){var b=document.querySelector(".sc .scbar");if(!b)return;function f(){var h=b.clientHeight,d="M8 0V"+(h-.3)+"L0.5 "+(h-21);b.querySelectorAll("path").forEach(function(p){p.setAttribute("d",d)})}f();addEventListener("resize",f)});</script>
