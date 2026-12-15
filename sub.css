@@ -151,3 +151,12 @@ tr:nth-child(odd) > th, tr:nth-child(odd) > td { background:rgba(21,24,27,.05); 
   #limits .rows > div { padding:14px 16px; gap:2px; }
   #limits .rows p { line-height:1.75; }
 }
+
+/* 表・手順の文章は、文節で早めに折り返さず、幅いっぱいまで使う（2026-12-15 ユーザー：変なところで改行しない） */
+.rows p, .rows div, td, th, .flow p { word-break:normal; text-wrap:wrap; }
+.flow { margin-top:8px; }
+@media (max-width:760px) {
+  .rows, table { margin-left:-16px; margin-right:-16px; width:calc(100% + 32px); }
+  .rows > div { padding:12px 16px; gap:2px; }
+  .rows p, td { line-height:1.75; }
+}

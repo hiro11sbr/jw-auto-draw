@@ -40,11 +40,11 @@ footer .sns a:hover { color:var(--accent); }
 @media (max-width:760px) {
   /* ロゴの下にナビを1行で並べる（5項目が1行に収まらない幅では、横に送れる） */
   .sitehdr { min-height:0; }
-  .sitehdr .wrap { display:block; height:auto; padding-top:12px; padding-bottom:0; }
+  .sitehdr .wrap { display:block; height:auto; padding-top:12px; padding-bottom:12px; }   /* ナビを下端にくっつけない */
   .sitehdr .logoimg { width:150px; }
   .sitehdr nav { gap:10px; justify-content:space-between; overflow-x:auto; scrollbar-width:none; margin-top:2px; }
   .sitehdr nav::-webkit-scrollbar { display:none; }
-  .sitehdr nav a { flex:none; font-size:14px; letter-spacing:0; padding:10px 0 12px; }
+  .sitehdr nav a { flex:none; font-size:14px; letter-spacing:0; padding:8px 0 3px; }   /* 現在地の線は文字の真下 */
   .next { margin-top:56px; }
   .next a { padding:22px 0; gap:16px; }
   .next b { font-size:17px; }
