@@ -72,3 +72,5 @@ h1, h2, h3 { text-wrap:balance; }
 @media (max-width:760px) { .sitehdr nav a.navdl { display:none; } }
 footer .fnav { margin-top:6px; }
 footer .fnav a { color:var(--ink); }
+/* トップ本文のダウンロード：スマホ幅では出さない（Windows でしか使えないため） */
+@media (max-width:760px) { #get { display:none; } }
