@@ -72,7 +72,7 @@ main { position:relative; }
 .vidw { position:relative; z-index:2; }
 /* コンセプト：FV の下、動画の前。短い行・広い字間・大きな余白 */
 .concept { position:relative; overflow:hidden; min-height:calc(150vh - 400px); display:flex; align-items:center; padding:0 0 400px; background:var(--paper); }   /* 地を塗って、後ろの白い図（画面に固定の図）を隠す */
-.concept .wrap { position:relative; z-index:1; width:100%; left:50px; }
+.concept .wrap { position:relative; z-index:1; width:100%; left:0; }
 .concept::after { content:""; position:absolute; right:-4%; top:calc(50% - 130px); transform:translateY(-50%); width:min(56vw,860px); aspect-ratio:640/520; background:url(plan_dark.svg?v=9) 13.1% 86.1%/287% auto no-repeat; opacity:.85; -webkit-mask:radial-gradient(closest-side,#000 60%,transparent 100%); mask:radial-gradient(closest-side,#000 60%,transparent 100%); pointer-events:none; }   /* 右の図：黒線の平面図の一部を拡大して切り取る */
 .concept p { font-size:clamp(17px,1.25vw,22px); font-weight:400; line-height:2.4; letter-spacing:.2em; color:var(--ink); }
 .concept p + p { margin-top:2.4em; }
@@ -223,7 +223,7 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
 <section class="concept"><div class="wrap">
   <p>1/100 のプランから、1/50 の平面詳細図を描き起こす。<br>住宅設計の現場で、毎日のように繰り返されている工程。</p>
   <p>その中にも、考えて納める「設計」と、<br>考えなくてもよい「作業」がある。</p>
-  <p>その作業を自動化し、時間を設計に使ってほしい。</p>
+  <p>その思考の必要ない作業を自動化し、時間をより設計のために使ってほしい。</p>
 </div></section>
 <div class="vidw"><div class="vidrow">
   <div class="vid"><video id="demo" src="demo.webm" data-start="2.0" muted playsinline autoplay preload="auto"></video></div>
