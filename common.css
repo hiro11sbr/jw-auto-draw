@@ -122,3 +122,32 @@ footer .fnav a { color:var(--ink); }
   .sitehdr nav a[aria-current="page"] { border-bottom:0; }
   .sitehdr nav a[aria-current="page"]::before { content:""; display:inline-block; width:14px; height:1px; background:#fff; vertical-align:middle; margin:0 10px 2px -24px; }
 }
+
+/* フッター（2026-12-16）：黒の帯に、ロゴと紹介文・SITE・INFO の3列。下に商標の注記と著作権表示 */
+body > footer { padding:56px 0 28px; font-size:13px; letter-spacing:.06em; color:#aab0b8; }
+body > footer .fgrid { display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:40px; }
+body > footer .flogo img { width:190px; display:block; }
+body > footer .fbrand p { margin:14px 0 0; line-height:1.8; max-width:24em; }
+body > footer .fbrand .sns { margin:10px 0 0 -11px; }
+body > footer .fcol { display:flex; flex-direction:column; align-items:flex-start; }
+body > footer .fcol b { font:500 11px/1 var(--sans); letter-spacing:.28em; color:#6f7680; margin-bottom:14px; }
+body > footer .fcol a { color:#e8eaed; text-decoration:none; padding:6px 0; font-size:14px; letter-spacing:.08em; transition:color .2s; }
+body > footer .fcol a:hover { color:#fff; opacity:.6; }
+body > footer .fnote { margin:44px 0 0; font-size:11px; line-height:1.7; color:#7d848d; }
+body > footer .fcopy { margin:6px 0 0; font-size:11px; letter-spacing:.14em; color:#7d848d; }
+@media (max-width:760px) {
+  body > footer { padding:40px 0 22px; font-size:12px; }
+  body > footer .fgrid { grid-template-columns:1fr 1fr; gap:28px 20px; }
+  body > footer .fbrand { grid-column:1 / -1; }
+  body > footer .flogo img { width:150px; }
+  body > footer .fcol a { font-size:13px; padding:5px 0; }
+  body > footer .fnote { margin-top:30px; }
+}
+
+/* スマホのメニュー（2026-12-16）：×ははっきり開く角度に。中身は左寄せ・上寄せ・文字小さめ・行間小さめ */
+@media (max-width:760px) {
+  .sitehdr.open .menubtn span:nth-child(1) { transform:rotate(45deg); }
+  .sitehdr.open .menubtn span:nth-child(2) { transform:rotate(-45deg); }
+  .sitehdr nav { align-items:flex-start; justify-content:flex-start; padding:4px 0 16px; }
+  .sitehdr nav a { padding:8px 32px; font-size:14px; line-height:1.4; letter-spacing:.1em; }
+}
