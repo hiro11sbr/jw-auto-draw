@@ -207,6 +207,7 @@ footer { margin-top:112px; border-top:1px solid var(--ink); padding:32px 0 56px;
 .sec h2 .ht { position:relative; top:.17em; }   /* 細い Noto Sans JP の字面の下端＝帯の下端 */
 .sec h2 .adtag { position:relative; color:#f2f2f2; border-color:rgba(242,242,242,.7); }
 .cads, .pre { border-top:0; }
+.pre > div { border-bottom:0; }   /* 行と行の間に横線を入れない（今後一切使わない） */
 /* 対応する3D CAD：ここではボタンにせず、名前を並べるだけ（最大4つ）。詳しくは一覧ページで、CADごとのボタンから */
 .cadlist { list-style:none; display:flex; flex-wrap:wrap; gap:14px 56px; margin:0; padding:0; }
 .cadlist li { font-family:'Noto Sans JP',sans-serif; font-weight:400; font-size:clamp(22px,1.8vw,28px); letter-spacing:.04em; color:var(--ink); }

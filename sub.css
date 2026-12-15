@@ -69,3 +69,6 @@ figure.ph figcaption { margin-top:10px; font-size:12.5px; color:var(--mu); lette
 .cadbtn { display:inline-flex; align-items:center; justify-content:space-between; gap:40px; min-width:min(420px,100%); padding:18px 28px; background:#15181b; color:#f2f2f2; border:1px solid #15181b; text-decoration:none; font-family:'Noto Sans JP',sans-serif; font-weight:400; font-size:20px; letter-spacing:.06em; }
 .cadbtn svg { flex:none; width:44px; height:10px; overflow:visible; }
 .cadbtn:hover { background:#f2f2f2; color:#15181b; }
+
+/* 行と行の間に横線を入れない（2026-12-15 ユーザー指示：今後一切使わない） */
+.rows, .rows > div, table, th, td { border-top:0; border-bottom:0; }

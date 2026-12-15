@@ -74,3 +74,6 @@ footer .fnav { margin-top:6px; }
 footer .fnav a { color:var(--ink); }
 /* トップ本文のダウンロード：スマホ幅では出さない（Windows でしか使えないため） */
 @media (max-width:760px) { #get { display:none; } }
+
+/* 行と行の間に横線を入れない（2026-12-15 ユーザー指示：今後一切使わない） */
+.next, .next a { border-top:0; border-bottom:0; }
