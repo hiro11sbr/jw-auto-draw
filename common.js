@@ -36,12 +36,10 @@
     };
     fw.innerHTML =
       '<div class="fgrid"><div class="fbrand"><a class="flogo" href="index.html" aria-label="Jw-AUTO DRAW（トップへ）">' + LOGO + "</a>" +
-      "<p>3D CAD の間取りを、Jw_cad の図面データに変換する無償のツールです。</p>" +
       '<p class="sns">' + sns + "</p></div>" +
       col("SITE", NAV.map(function (n) { return [n[0], n[1]]; })) +
       col("INFO", [["faq.html", "よくある質問"], ["story.html", "開発の経緯"], ["https://docs.google.com/forms/d/e/1FAIpQLScrF5FWi94aUM_feOngUAW4ghHIeOhbyCMBfNy5qKPG-aV4UQ/viewform", "お問い合わせ", 1]]) +
       "</div>" +
-      '<p class="fnote">記載の製品名は各社の商標または登録商標です。本プログラムは各社と関係のない、個人による非公式のツールです。</p>' +
       '<p class="fcopy">© 2026 Jw-AUTO DRAW</p>';
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addSns); else addSns();

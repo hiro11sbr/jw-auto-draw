@@ -180,3 +180,22 @@ tr:nth-child(odd) > th, tr:nth-child(odd) > td { background:rgba(21,24,27,.05); 
 
 /* スマホ：本文は文節で無理に折り返さず、幅を使う（2026-12-16） */
 @media (max-width:760px) { main p, main li { word-break:normal; text-wrap:wrap; } }
+
+/* ===== 地は黒（サイト全体、2026-12-16 ユーザー決定：グレーの地をやめる）。黒の地に明るい文字、白い面は暗い面へ反転 ===== */
+:root { --paper:#0b0d11; --ink:#e8eaed; --mu:#a3a9b1; --ln:rgba(232,234,237,.22); --accent:#c9d3ea; --blue:#9fb3ff; }
+html, body { background:#0b0d11; color:var(--ink); }
+.lead { color:#b9bec5; }
+.rows > div:nth-child(odd), tr:nth-child(odd) > th, tr:nth-child(odd) > td { background:rgba(232,234,237,.06); }
+#limits .rows > div { background:#16191e; }
+.flow li:not(:last-child)::before { background:#e8eaed; }
+.flow .no { background:#e8eaed; color:#0b0d11; }
+.flow p { color:#c3c8cf; }
+.flow p small { color:#8d939b; }
+figure.ph .box { border-color:rgba(232,234,237,.45); }
+/* 各CADの詳細ボタン：白地に黒い文字（黒い地の上で目立たせる）。乗せると黒が左から流れ込む */
+.cadbtn { background:#e8eaed; color:#0b0d11; border-color:#e8eaed; }
+.cadbtn::before { background:#0b0d11; }
+.cadbtn:hover { color:#e8eaed; }
+/* 画像の縁：左だけ白い帯、上下右は細い線（トップと同じ） */
+.pair img, .pair .out img, figure.pic img { border:1px solid rgba(232,234,237,.35); border-left:8px solid #e8eaed; }
+@media (max-width:760px) { .pair img, .pair .out img, figure.pic img { border-left-width:5px; } }

@@ -151,3 +151,12 @@ body > footer .fcopy { margin:6px 0 0; font-size:11px; letter-spacing:.14em; col
   .sitehdr nav { align-items:flex-start; justify-content:flex-start; padding:4px 0 16px; }
   .sitehdr nav a { padding:8px 32px; font-size:14px; line-height:1.4; letter-spacing:.1em; }
 }
+
+/* フッター：説明書き（紹介文・商標と非公式の注記）はやめる（2026-12-16 ユーザー） */
+body > footer .fbrand .sns { margin-top:16px; }
+body > footer .fcopy { margin-top:40px; }
+@media (max-width:760px) { body > footer .fcopy { margin-top:28px; } }
+
+/* 地は黒（サイト全体、2026-12-16）。白いボタンも黒地に明るい枠へ */
+.btn6 { background:#0b0d11; color:var(--ink); border-color:var(--ink); }
+.btn6 .b { stroke:rgba(232,234,237,.3); }
