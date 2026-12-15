@@ -96,7 +96,11 @@ th + td { padding-left:0; }
 /* 文字の最小サイズ＝トップの小見出しの下の本文（22px）。2026-12-15 ユーザー決定。
    例外：ヘッダー・フッター・小さな印（更新日）・ボタン */
 body { font-size:22px; }
-.sub, .rows em, .rows small, .tags span, table, th, .note, .pair figcaption, figure.pic figcaption, figure.ph .box, figure.ph figcaption, .lead { font-size:22px; }
+.sub, .tags span, .note, .pair figcaption, figure.pic figcaption, figure.ph .box, figure.ph figcaption, .lead { font-size:22px; }
+/* 表の中だけは少し小さく（2026-12-15 ユーザー：表が多く、22px では強弱が付かず長くなりすぎるため） */
+.rows, table { font-size:19px; }
+.rows em, th { font-size:17px; }
+.rows small { font-size:16px; }
 .backtop { font-size:22px; }
 .next em, .next b { font-size:22px; }
 .cadbtn { font-size:22px; }

@@ -7,11 +7,13 @@
   var NAV = [
     ["index.html", "トップ", function (c) { return c === "index" || c === ""; }],
     ["cad.html", "対応CAD", function (c) { return c === "cad" || c.indexOf("cad-") === 0; }],
-    ["howto.html", "使い方", function (c) { return c === "howto"; }],
-    ["setup.html", "準備", function (c) { return c === "setup"; }]
+    ["setup.html", "準備", function (c) { return c === "setup"; }],
+    ["howto.html", "使い方", function (c) { return c === "howto"; }]
   ];
   /* ナビ右端のダウンロード（PC の幅だけ表示。スマホでは使えないため出さない） */
-  var DL = '<a class="navdl" href="jw-auto-draw.zip" download="jw-auto-draw.zip" data-setup="setup.html">ダウンロード</a>';
+  /* ダウンロードはヘッダーだけに置く（2026-12-15）。枠の彗星の動きは、白いボタン（.btn6）と同じ仕組みで、色だけ白。
+     「更新」の日付は、配布の zip を差し替えたら、ここも書き換える */
+  var DL = '<span class="navdlw"><a class="navdl btn6" href="jw-auto-draw.zip" download="jw-auto-draw.zip" data-setup="setup.html"><svg aria-hidden="true"><path class="b" pathLength="100"/><path class="r" pathLength="100"/></svg>ダウンロード</a><span class="upd">更新 2026.12.10</span></span>';
   var LOGO = '<img class="logoimg" src="logo.svg" alt="Jw-AUTO DRAW">';
   /* フッターの SNS リンク（全ページ共通）。リンク先を変えるときは、ここだけを直す */
   /* 各項目：［リンク先, 名前（読み上げ・ホバー用）, ロゴ（1色。色は文字と同じ）］ */
