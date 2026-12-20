@@ -67,9 +67,9 @@ h1, h2, h3 { text-wrap:balance; }
 
 /* ナビ右端のダウンロード：細い枠のボタン。スマホ幅では出さない */
 .sitehdr nav { align-items:center; }
-.sitehdr nav a.navdl { font-size:14px; margin-left:8px; padding:7px 18px; border:1px solid rgba(242,242,242,.7); color:#f2f2f2; letter-spacing:.14em; }
-.sitehdr nav a.navdl:hover { background:#f2f2f2; color:#0b0d11; }
-@media (max-width:760px) { .sitehdr nav a.navdl { display:none; } }
+.sitehdr a.navdl { font-size:14px; margin-left:8px; padding:7px 18px; border:1px solid rgba(242,242,242,.7); color:#f2f2f2; letter-spacing:.14em; }
+.sitehdr a.navdl:hover { background:#f2f2f2; color:#0b0d11; }
+@media (max-width:760px) { .sitehdr a.navdl { display:none; } }
 footer .fnav { margin-top:6px; }
 footer .fnav a { color:var(--ink); }
 /* トップ本文のダウンロード：スマホ幅では出さない（Windows でしか使えないため） */
@@ -91,7 +91,7 @@ footer .fnav a { color:var(--ink); }
 /* ヘッダーのダウンロード：JW AUTO DRAW の画面のボタンをまねる（細い白線の枠、光の帯が左から右へゆっくり流れ続ける、
    触ると枠を一周引き直す、押すと左から白く塗る）。左に小さく更新日 */
 .sitehdr .navdlw { position:relative; display:inline-flex; flex-direction:row-reverse; align-items:center; gap:14px; margin-left:8px; }
-.sitehdr nav a.navdl.act { margin:0; position:relative; overflow:hidden; display:inline-flex; align-items:center; padding:9px 26px; border:0; background:#16191e; color:#fff; font-size:14px; font-weight:400; letter-spacing:.18em; text-decoration:none; transition:color .3s; }
+.sitehdr a.navdl.act { margin:0; position:relative; overflow:hidden; display:inline-flex; align-items:center; padding:9px 26px; border:0; background:#16191e; color:#fff; font-size:14px; font-weight:400; letter-spacing:.18em; text-decoration:none; transition:color .3s; }
 .navdl.act .f { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 .navdl.act .f rect { fill:none; stroke:#fff; stroke-width:2; stroke-dasharray:100; stroke-dashoffset:0; }
 .navdl.act:hover .f rect { animation:dlbox .9s cubic-bezier(.2,.7,.2,1); }
@@ -101,8 +101,8 @@ footer .fnav a { color:var(--ink); }
 .navdl.act .fill { position:absolute; inset:0; background:#fff; transform:scaleX(0); transform-origin:left; transition:transform .45s cubic-bezier(.2,.7,.2,1); }
 .navdl.act .lb { position:relative; }
 .navdl.act:active .fill { transform:scaleX(1); }
-.sitehdr nav a.navdl.act:active { color:#0b0d11; }
-.sitehdr nav a.navdl.act:hover { background:#16191e; color:#fff; }
+.sitehdr a.navdl.act:active { color:#0b0d11; }
+.sitehdr a.navdl.act:hover { background:#16191e; color:#fff; }
 .sitehdr .navdlw .upd { font:400 11px/1 var(--sans); letter-spacing:.12em; color:#8a9099; white-space:nowrap; }
 @media (max-width:760px) { .sitehdr .navdlw { display:none; } }
 @media (prefers-reduced-motion:reduce) { .navdl.act .sw { animation:none; opacity:0; } }
@@ -168,3 +168,19 @@ body > footer .fcopy { margin-top:40px; }
 /* フッターの Threads：丸く塗った背景を付けて、やや大きく（2026-12-16） */
 body > footer .sns svg { width:32px; height:32px; padding:7px; border-radius:50%; background:#e8eaed; color:#16191e; }
 body > footer .sns a { gap:12px; }
+
+/* PC もスマホと同じメニューにする（2026-12-20 ユーザー：ヘッダーに並べるのはやめる）。右上に ダウンロード ＋ メニューボタン */
+.sitehdr .hdrr { display:flex; align-items:center; gap:22px; }
+@media (min-width:761px) {
+  .sitehdr .wrap { position:relative; }
+  .menubtn { display:block; position:relative; width:44px; height:44px; margin-right:-10px; background:none; border:0; cursor:pointer; }
+  .menubtn span { position:absolute; left:10px; right:10px; height:1px; background:#f2f2f2; transition:transform .3s, top .3s; }
+  .menubtn span:nth-child(1) { top:18px; } .menubtn span:nth-child(2) { top:26px; }
+  .sitehdr.open .menubtn span:nth-child(1) { top:22px; transform:rotate(45deg); }
+  .sitehdr.open .menubtn span:nth-child(2) { top:22px; transform:rotate(-45deg); }
+  .sitehdr nav { display:none; position:absolute; right:0; top:100%; min-width:260px; margin:0; padding:10px 0 22px; background:#16191e; flex-direction:column; align-items:flex-start; gap:0; }
+  .sitehdr.open nav { display:flex; }
+  .sitehdr nav a { padding:9px 40px; font-size:14px; line-height:1.4; letter-spacing:.1em; border-bottom:0; }
+  .sitehdr nav a[aria-current="page"] { border-bottom:0; }
+  .sitehdr nav a[aria-current="page"]::before { content:""; display:inline-block; width:14px; height:1px; background:#fff; vertical-align:middle; margin:0 10px 2px -24px; }
+}
