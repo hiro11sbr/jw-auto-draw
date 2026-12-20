@@ -210,3 +210,11 @@ figure.ph .box { border-color:rgba(232,234,237,.45); }
 
 /* ページの題名：単語の途中で改行しない（iPhone は文節の改行に対応しないため、改行できる所を <wbr> で示す）（2026-12-16） */
 .top h1 { word-break:keep-all; overflow-wrap:anywhere; text-wrap:wrap; }
+
+/* 表（.rows）：塗り・枠をやめ、項目ごとに左へ紺の太線（2026-12-20 ユーザー採用 A-5） */
+.rows, #limits .rows { gap:20px; margin-left:0; margin-right:0; width:auto; }
+.rows > div, .rows > div:nth-child(odd), #limits .rows > div { background:transparent; border-left:6px solid #2a3140; padding:4px 0 4px 20px; }
+@media (max-width:760px) {
+  .rows, #limits .rows { gap:18px; }
+  .rows > div, .rows > div:nth-child(odd), #limits .rows > div { padding:4px 0 4px 14px; }
+}
