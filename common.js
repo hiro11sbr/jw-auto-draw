@@ -2,12 +2,12 @@
    トップページ（<body class="home">）では、最初は隠しておき、スクロールし始めたら上部に現れて固定する。 */
 (function () {
   /* 各項目：［リンク先, 表示名, このページ名のときに「現在地」にする条件］
-     「対応CAD」の行き先は、特定の1製品ではなく、トップの「対応する3D CAD」（一覧）。
+     メニューの「対応CAD」（見出しは「対応する3D CAD」）の行き先は、特定の1製品ではなく、トップの「対応する3D CAD」（一覧）。
      各CADの詳細ページは cad-〇〇.html という名前にして、この一覧の「子」として扱う（増えても、ナビはこのまま）。 */
   var NAV = [
-    ["index.html", "トップ", function (c) { return c === "index" || c === ""; }],
+    ["index.html", "HOME", function (c) { return c === "index" || c === ""; }],
     ["cad.html", "対応CAD", function (c) { return c === "cad" || c.indexOf("cad-") === 0; }],
-    ["setup.html", "準備", function (c) { return c === "setup"; }],
+    ["setup.html", "セットアップ", function (c) { return c === "setup"; }],
     ["howto.html", "使い方", function (c) { return c === "howto"; }]
   ];
   /* ナビ右端のダウンロード（PC の幅だけ表示。スマホでは使えないため出さない） */
