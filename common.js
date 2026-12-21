@@ -38,7 +38,7 @@
       '<div class="fgrid"><div class="fbrand"><a class="flogo" href="index.html" aria-label="Jw-AUTO DRAW（トップへ）">' + LOGO + "</a>" +
       '<p class="sns">' + sns + "</p></div>" +
       col("SITE", NAV.map(function (n) { return [n[0], n[1]]; })) +
-      col("INFO", [["faq.html", "よくある質問"], ["story.html", "開発の経緯"], ["https://docs.google.com/forms/d/e/1FAIpQLScrF5FWi94aUM_feOngUAW4ghHIeOhbyCMBfNy5qKPG-aV4UQ/viewform", "お問い合わせ", 1]]) +
+      col("INFO", [["faq.html", "よくある質問"], ["story.html", "開発者について"], ["https://docs.google.com/forms/d/e/1FAIpQLScrF5FWi94aUM_feOngUAW4ghHIeOhbyCMBfNy5qKPG-aV4UQ/viewform", "お問い合わせ", 1]]) +
       "</div>" +
       '<p class="fcopy">© 2026 Jw-AUTO DRAW</p>';
   }

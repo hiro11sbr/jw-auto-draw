@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<title>Jw-AUTO DRAWができるまで｜間取り図を描く手間を、なんとかしたかった</title>
-<meta name="description" content="プラン図から実施図面を起こす作業の自動化を目指して、Jw-AUTO DRAWを作り始めた経緯と試行錯誤を綴ります。">
+<title>開発者について｜北海道の二級建築士が作ったJw_cad自動作図ツール</title>
+<meta name="description" content="住宅の図面を約10年描いてきた北海道の二級建築士が、間取りをJw_cadの図面に起こす作業をAIに任せるために作ったツールです。作った理由と、作った人の経歴。">
 <link rel="canonical" href="https://hiro11sbr.github.io/jw-auto-draw/story.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jw-AUTO DRAW">
-<meta property="og:title" content="Jw-AUTO DRAWができるまで｜間取り図を描く手間を、なんとかしたかった">
-<meta property="og:description" content="Jw-AUTO DRAWを作り始めた経緯と試行錯誤">
+<meta property="og:title" content="開発者について｜北海道の二級建築士が作ったJw_cad自動作図ツール">
+<meta property="og:description" content="住宅の図面を約10年描いてきた北海道の二級建築士が、間取りをJw_cadの図面に起こす作業をAIに任せるために作ったツールです。作った理由と、作った人の経歴。">
 <meta property="og:url" content="https://hiro11sbr.github.io/jw-auto-draw/story.html">
 <meta property="og:image" content="https://hiro11sbr.github.io/jw-auto-draw/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jw-AUTO DRAWができるまで｜間取り図を描く手間を、なんとかしたかった">
-<meta name="twitter:description" content="Jw-AUTO DRAWを作り始めた経緯と試行錯誤">
+<meta name="twitter:title" content="開発者について｜北海道の二級建築士が作ったJw_cad自動作図ツール">
+<meta name="twitter:description" content="住宅の図面を約10年描いてきた北海道の二級建築士が、間取りをJw_cadの図面に起こす作業をAIに任せるために作ったツールです。作った理由と、作った人の経歴。">
 <meta name="twitter:image" content="https://hiro11sbr.github.io/jw-auto-draw/ogp.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%230b0d11%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-size%3D%2228%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f2f2f2%22%20letter-spacing%3D%221%22%3EJW%3C/text%3E%3Crect%20x%3D%2210%22%20y%3D%2250%22%20width%3D%2244%22%20height%3D%222%22%20fill%3D%22%23f2f2f2%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="sub.css?v=20261221d">
-<link rel="stylesheet" href="common.css?v=20261221d">
+<link rel="stylesheet" href="sub.css?v=20261221e">
+<link rel="stylesheet" href="common.css?v=20261221e">
 <script>/* 新しく開いた時だけ一番上から見せる。戻る・再読み込み・画面に戻った時は、見ていた位置のまま（2026-12-16 ユーザー） */(function(){var t="";try{t=(performance.getEntriesByType("navigation")[0]||{}).type||"";}catch(e){} if(t!=="navigate") return; try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){} window.addEventListener("load",function(){ if(!location.hash) window.scrollTo(0,0); try{ history.scrollRestoration="auto"; }catch(e){} });})();</script>
 <script data-goatcounter="https://subaru-124.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -28,55 +28,52 @@
 </head>
 <body>
 <header class="sitehdr" id="sitehdr"></header>
-<script src="common.js?v=20261221d"></script>
+<script src="common.js?v=20261221e"></script>
 
 <div class="top"><div class="wrap">
-  <h1>Jw-AUTO DRAWが<wbr>できるまで</h1>
+  <h1>開発者について</h1>
 </div></div>
 
 <main class="wrap">
 
   <section>
-    <h2>きっかけ</h2>
-    <p class="lead">ローコスト住宅の現場で、プラン図から実施図面を起こす作業に、毎日のように時間を取られていました。中でも手間なのが、1/100のプラン図から、1/50の平面詳細図を起こす作業です。地味な作業ですが、確実に時間を食います。この作業を自動化できないか。それが、Jw-AUTO DRAWを作り始めた理由です。</p>
-  </section>
-
-  <section>
-    <h2>最初の一歩</h2>
-    <p class="lead">最初の一歩は、Claude Codeに、Jw_cadのファイル（.jww）を読ませてみる実験でした。2026年11月2日に、その様子をThreadsに投稿しました。閲覧は3.3万を超え、同業の方からの反応も、大きなものでした。続けよう、と思える後押しになりました。</p>
-  </section>
-
-  <section>
-    <h2>試行錯誤</h2>
-    <p class="lead">ここが、開発の中心です。うまくいった方法も、いかなかったことも、そのまま書きます。</p>
+    <h2>作った人</h2>
+    <p class="lead">北海道で、住宅の図面に約10年かかわってきた二級建築士です。住宅の営業から始まり、プランニング、実施設計、建築確認の業務を経て、いまは詳細図を描く仕事をしています。</p>
     <div class="rows">
-      <div><em>壁の判定</em><div>
-        <p>最初は、図面を一度にすべて読ませてみました。すると、家具や設備まで、壁と誤認してしまいました。</p>
-        <p>そこで、まず910の通りだけを読んで、全体の形を作ることにしました。そのあと、455、227.5、間崩れと、段階的に細かく読んでいく方式にたどり着きました。先に確定した壁は、あとから消しません。</p>
-      </div></div>
-      <div><em>開口部</em><div>
-        <p>建具は、種類ごとに実例を複数パターン見せて、「覚えて」と頼みました。すると、判定できるようになりました。</p>
-        <p>FIX窓と横すべり窓のように、似たものは間違えやすいのですが、見分け方を教えると、それも学習しました。</p>
-      </div></div>
-      <div><em>失敗談</em><div>
-        <p>失敗談もあります。たとえば、トイレに、変な壁が出てしまうことがあります。家具や器具を、まだ学習していないために、誤判定してしまうのです。まだ、直しきれていません。</p>
-      </div></div>
+      <div><em>資格</em><p>二級建築士</p></div>
+      <div><em>経験</em><p>住宅の図面にかかわって約10年（北海道）</p></div>
+      <div><em>いまの仕事</em><p>詳細図の作成</p></div>
     </div>
+  </section>
+
+  <section>
+    <h2>作ったきっかけ</h2>
+    <p class="lead">ほんの少しの好奇心から始まった。</p>
+    <p class="lead">AIにPCの操作もデータの作成も任せられるというのなら「いかにもプログラムなJw_CADもAIに描かせられるんじゃないか？」</p>
+    <p class="lead">そこで最初に、1820mmの長さの一点鎖線と、その端部に105角の四角を描くように指示してみたら、出力されたデータは・・・寸分の狂いもなかった。</p>
+    <p class="lead">ところで、住宅設計の現場で見かける一大作業「図面のCAD化」。<br>営業やプランナーといった業種の人たちが計画した「間取りを詳細図面に起こす作業」はまだまだ人の手で行われている。</p>
+    <p class="lead">自分もこの作業をする一人だからわかるが、CAD化にも2種類の時間があって、それは「ただただ図に起こす時間」と「納まりを考えたり、図を見やすく構成する時間」である。</p>
+    <p class="lead">AIに任せられるのは間違いなく前者。だからAIにCADを描かせることで業務効率化を図りたいと思ったのがきっかけ。</p>
+  </section>
+
+  <section>
+    <h2>どれだけ速くなるか</h2>
+    <div class="rows">
+      <div><em>手で描く場合</em><p>平面図1枚に、約2時間</p></div>
+      <div><em>Jw-AUTO DRAWを使う場合</em><p>約1時間（作者の試し描きでの目安）</p></div>
+    </div>
+    <p class="lead">実務では、まだ使っていません。いまは試し描きで確かめている段階です。</p>
   </section>
 
   <section>
     <h2>大事にしている考え方</h2>
-    <p class="lead">「余計なものを描き込まれるくらいなら、描かれない方がいい」。これが、設計の軸です。迷ったものは、描きません。描かなかったものは、「描かなかったもの」として列挙します。</p>
-    <p class="lead">出力は、完成図ではありません。あくまで「とっかかり」で、最後は人が手を入れる前提で作っています。</p>
+    <p class="lead">「余計なものを描き込まれるくらいなら、描かれない方がいい」。迷ったものは描かず、描かなかったものは一覧にして伝えます。出力は完成図ではなく「とっかかり」です。最後は人が手を入れる前提で作っています。</p>
   </section>
 
   <section>
-    <h2>今の状態と、これから</h2>
-    <p class="lead">入力は、ウォークインホームから出力した平面図に対応済みです。対応するCADは、順次広げていく予定です。検証の様子は、<a class="ilink" href="https://www.threads.com/@hiro11svr" target="_blank" rel="noopener">Threads</a>で発信しています。記事は、noteに書いていきます。</p>
-    <div class="rows">
-      <div><em>対応するCAD</em><p><a class="ilink" href="index.html#cad">トップページの「対応する3D CAD」</a>を参照してください。</p></div>
-      <div><em>Threads</em><p><a class="ilink" href="https://www.threads.com/@hiro11svr" target="_blank" rel="noopener">Threads @hiro11svr</a></p></div>
-    </div>
+    <h2>これから</h2>
+    <p class="lead">対応するCADを順次広げていきます。検証の様子は、Threadsで発信しています。</p>
+    <div class="cadbtns"><a class="btn6 cadgo" href="https://www.threads.com/@hiro11svr" target="_blank" rel="noopener"><svg aria-hidden="true"><path class="b" pathLength="100"/><path class="r" pathLength="100"/></svg>Threadsを見る<svg class="ar" width="44" height="18" viewBox="0 0 44 18" aria-hidden="true"><path d="M0 9H43.5M29.5 3.9L43.2 9" fill="none" stroke="currentColor" stroke-width="1.2" shape-rendering="geometricPrecision"/></svg></a></div>
   </section>
 
 
